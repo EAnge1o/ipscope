@@ -460,7 +460,7 @@ function normalizeIpOnly(ip, extra = {}) {
 
 const SOURCE_DEFS = [
   {
-    id: 'ipwho', name: 'ipwho.is', host: 'ipwho.is · 综合归属', badge: 'W', color: '#0f766e', ink: '#ffffff',
+    id: 'ipwho', name: 'ipwho.is', host: 'ipwho.is · 综合归属', badge: 'W', color: '#c70000', ink: '#ffffff',
     run: async () => {
       const { data: d, latency } = await fetchWithTimeout('https://ipwho.is/', { timeout: SOURCE_TIMEOUT });
       if (!d || d.success === false || !d.ip) throw parseError((d && d.message) || '未返回 IP');
@@ -468,7 +468,7 @@ const SOURCE_DEFS = [
     },
   },
   {
-    id: 'ipapi-is', name: 'ipapi.is', host: 'api.ipapi.is · 综合归属', badge: 'is', color: '#1d4ed8', ink: '#ffffff',
+    id: 'ipapi-is', name: 'ipapi.is', host: 'api.ipapi.is · 综合归属', badge: 'is', color: '#052962', ink: '#ffffff',
     run: async () => {
       const { data: d, latency } = await fetchWithTimeout('https://api.ipapi.is/', { timeout: SOURCE_TIMEOUT });
       if (!d || !d.ip) throw parseError('未返回 IP');
@@ -476,7 +476,7 @@ const SOURCE_DEFS = [
     },
   },
   {
-    id: 'cf-trace', name: 'Cloudflare Trace', host: 'cloudflare.com/cdn-cgi/trace', badge: 'CF', color: '#c2410c', ink: '#ffffff',
+    id: 'cf-trace', name: 'Cloudflare Trace', host: 'cloudflare.com/cdn-cgi/trace', badge: 'CF', color: '#bd5318', ink: '#ffffff',
     run: async () => {
       const { data: text, latency } = await fetchWithTimeout('https://www.cloudflare.com/cdn-cgi/trace', { timeout: SOURCE_TIMEOUT, responseType: 'text' });
       const map = parseTrace(text);
@@ -485,7 +485,7 @@ const SOURCE_DEFS = [
     },
   },
   {
-    id: 'country-is', name: 'country.is', host: 'api.country.is · 国家', badge: 'C', color: '#7c3aed', ink: '#ffffff',
+    id: 'country-is', name: 'country.is', host: 'api.country.is · 国家', badge: 'C', color: '#6b5840', ink: '#ffffff',
     run: async () => {
       const { data: d, latency } = await fetchWithTimeout('https://api.country.is/', { timeout: SOURCE_TIMEOUT });
       if (!d || !d.ip) throw parseError('未返回 IP');
@@ -495,7 +495,7 @@ const SOURCE_DEFS = [
     },
   },
   {
-    id: 'ipify', name: 'ipify', host: 'api64.ipify.org · 出口 IP', badge: 'ip', color: '#0e7490', ink: '#ffffff',
+    id: 'ipify', name: 'ipify', host: 'api64.ipify.org · 出口 IP', badge: 'ip', color: '#0084c6', ink: '#ffffff',
     run: async () => {
       const { data: d, latency } = await fetchWithTimeout('https://api64.ipify.org?format=json', { timeout: SOURCE_TIMEOUT });
       if (!d || !d.ip) throw parseError('未返回 IP');
@@ -503,7 +503,7 @@ const SOURCE_DEFS = [
     },
   },
   {
-    id: 'icanhazip-v4', name: 'icanhazip', variant: 'IPv4', host: 'ipv4.icanhazip.com', badge: 'v4', color: '#0369a1', ink: '#ffffff',
+    id: 'icanhazip-v4', name: 'icanhazip', variant: 'IPv4', host: 'ipv4.icanhazip.com', badge: 'v4', color: '#005689', ink: '#ffffff',
     run: async () => {
       const { data: text, latency } = await fetchWithTimeout('https://ipv4.icanhazip.com', { timeout: SOURCE_TIMEOUT, responseType: 'text' });
       const ip = String(text || '').trim();
@@ -512,7 +512,7 @@ const SOURCE_DEFS = [
     },
   },
   {
-    id: 'icanhazip-v6', name: 'icanhazip', variant: 'IPv6', host: 'ipv6.icanhazip.com', badge: 'v6', color: '#047857', ink: '#ffffff',
+    id: 'icanhazip-v6', name: 'icanhazip', variant: 'IPv6', host: 'ipv6.icanhazip.com', badge: 'v6', color: '#bb3b80', ink: '#ffffff',
     run: async () => {
       const { data: text, latency } = await fetchWithTimeout('https://ipv6.icanhazip.com', { timeout: SOURCE_TIMEOUT, responseType: 'text' });
       const ip = String(text || '').trim();
@@ -718,7 +718,7 @@ function appendCrossChecks(myRun) {
       variant: fam === 'v4' ? 'IPv4 校验' : 'IPv6 校验',
       host: 'api.iplocation.net · 校验',
       badge: 'IL',
-      color: '#be185d',
+      color: '#7d0068',
       ink: '#ffffff',
       status: 'pending',
       data: null,
@@ -1301,13 +1301,13 @@ function renderIpCard() {
 
   if (!p) {
     if (state.phase === 'done') {
-      root.innerHTML = `<div class="card-pad">
-        <div class="ip-top"><div class="ip-label-group"><span class="kicker">出口 IP</span><span class="pill pill-warn">未获取到数据</span></div><div class="ip-actions"><button class="btn btn-sm" type="button" data-copy-report>${icon('report')}<span>复制摘要</span></button></div></div>
+      root.innerHTML = `<div class="lead-inner">
+        <div class="lead-top"><div class="kicker-row"><span class="kicker">出口 IP</span><span class="tag tag-warn">未获取到数据</span></div><div class="lead-actions"><button class="btn btn-outline btn-sm" type="button" data-copy-report>${icon('report')}<span>复制摘要</span></button></div></div>
         <div class="ip-empty"><div class="ip-empty-title">暂时无法确定出口 IP</div><p class="ip-empty-text">所有 IP 数据源均未成功返回。可能是当前网络限制了这些公共 API、广告拦截插件拦截了请求，或服务暂时不可用。DNS、WebRTC 与浏览器指纹检测不依赖这些数据源，仍可查看；稍后点击右上角「重新检测」重试。</p></div>
       </div>`;
     } else {
-      root.innerHTML = `<div class="card-pad">
-        <div class="ip-top"><div class="ip-label-group"><span class="kicker">出口 IP</span><span class="pill pill-mono"><span class="spinner"></span>检测中</span></div></div>
+      root.innerHTML = `<div class="lead-inner">
+        <div class="lead-top"><div class="kicker-row"><span class="kicker">出口 IP</span><span class="tag tag-neutral"><span class="spinner"></span>检测中</span></div></div>
         <span class="sk sk-ip"></span><span class="sk sk-place"></span><span class="sk sk-block"></span>
       </div>`;
     }
@@ -1330,27 +1330,29 @@ function renderIpCard() {
     tzRel === 'same' ? '与系统时区一致' : tzRel === 'offset' ? '与系统时区偏移相同' : tzRel === 'diff' ? '与系统时区不同' : '',
   ].filter(Boolean).join(' · ');
   const ispName = d.isp || d.org || null;
-  const ispSub = [d.org, d.asnName].find((v) => v && v !== ispName) || '';
+  const orgKey = (v) => String(v || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+  const ispSub = [d.org, d.asnName].find((v) => v && v !== ispName && orgKey(v).slice(0, 10) !== orgKey(ispName).slice(0, 10)) || '';
   const secondary = state.profiles.secondary;
   const dualHint = secondary ? `另有 ${secondary.family === 'v6' ? 'IPv6' : 'IPv4'} 出口` : '';
   const conflictHtml = c.conflict
     ? `<div class="ip-warn">同一协议族出现多个出口地址：${escapeHtml(c.others.map((o) => `${o.ip}（${o.count} 个源）`).join('、'))}。可能是个别数据源异常、多出口负载均衡或分流。</div>`
     : '';
-  const statusPill = c.conflict
-    ? '<span class="pill pill-warn">数据源不一致</span>'
-    : `<span class="pill pill-ok">共识 ${c.count}/${c.total}</span>`;
+  const statusTag = c.conflict
+    ? '<span class="tag tag-warn">数据源不一致</span>'
+    : `<span class="tag tag-ok">共识 ${c.count}/${c.total}</span>`;
+  const famTag = `<span class="tag ${fam === 'v4' ? 'tag-blue' : 'tag-info'}">${fam === 'v4' ? 'IPv4' : 'IPv6'}</span>`;
   const coordSub = d.postal ? `邮编 ${d.postal}` : '近似位置 · WGS84';
 
-  root.innerHTML = `<div class="card-pad">
-    <div class="ip-top">
-      <div class="ip-label-group"><span class="kicker">出口 IP</span><span class="fam-badge fam-${fam}">${fam === 'v4' ? 'IPv4' : 'IPv6'}</span>${statusPill}</div>
-      <div class="ip-actions">
-        <button class="btn btn-sm" type="button" data-copy="${escapeHtml(p.ip)}">${icon('copy')}<span>复制</span></button>
-        <button class="btn btn-sm" type="button" data-copy-report>${icon('report')}<span>复制摘要</span></button>
+  root.innerHTML = `<div class="lead-inner">
+    <div class="lead-top">
+      <div class="kicker-row"><span class="kicker">出口 IP</span>${famTag}${statusTag}</div>
+      <div class="lead-actions">
+        <button class="btn btn-outline btn-sm" type="button" data-copy="${escapeHtml(p.ip)}">${icon('copy')}<span>复制 IP</span></button>
+        <button class="btn btn-outline btn-sm" type="button" data-copy-report>${icon('report')}<span>复制摘要</span></button>
       </div>
     </div>
-    <div class="ip-main">
-      <div class="ip-value ${fam === 'v6' ? 'is-v6' : ''}" id="primary-ip">${escapeHtml(p.ip)}</div>
+    <div class="ip-headline">
+      <div class="ip-value-wrap"><span class="ip-value ${fam === 'v6' ? 'is-v6' : ''}" id="primary-ip">${escapeHtml(p.ip)}</span></div>
       <button class="copy-icon" type="button" data-copy="${escapeHtml(p.ip)}" aria-label="复制出口 IP" title="复制出口 IP">${icon('copy')}</button>
     </div>
     <div class="ip-place">
@@ -1366,8 +1368,8 @@ function renderIpCard() {
       <div class="detail"><span class="detail-label">经纬度</span><span class="detail-value mono">${escapeHtml(fmtCoord(d.lat, d.lon))}</span><span class="detail-sub">${escapeHtml(coordSub)}</span></div>
     </div>
     <div class="ip-foot">
-      <span>${icon('layers')}归属来源：${escapeHtml(sourceNames.join(' + ') || '暂无归属数据')}</span>
-      <span>${icon('clock')}${state.phase === 'done' ? `更新于 ${fmtTime(state.finishedAt)}` : '正在交叉验证…'}</span>
+      <span>归属来源：${escapeHtml(sourceNames.join(' + ') || '暂无归属数据')}</span>
+      <span>${state.phase === 'done' ? `更新于 ${fmtTime(state.finishedAt)}` : '正在交叉验证…'}</span>
     </div>
   </div>`;
 }
@@ -1375,19 +1377,20 @@ function renderIpCard() {
 function renderRiskCard(risk) {
   const root = $('#risk-card');
   if (!root) return;
+  root.dataset.tone = risk.level;
   const active = { low: 1, guarded: 2, medium: 3, high: 4, unknown: 0 }[risk.level] || 0;
   const segs = Array.from({ length: 4 }, (_, i) => `<span class="meter-seg ${i < active ? 'on' : ''}"></span>`).join('');
   const weight = { high: 0, warn: 1, info: 2, unknown: 3, ok: 4 };
   const top = [...risk.signals].sort((a, b) => weight[a.level] - weight[b.level]).slice(0, 3);
-  root.innerHTML = `<div class="card-pad">
-    <div class="side-head"><span class="kicker">风险速览</span><span class="pill pill-ghost">启发式</span></div>
+  root.innerHTML = `<div class="side-inner">
+    <div class="kicker-row"><span class="kicker">风险速览</span><span class="tag tag-neutral">启发式</span></div>
     <div class="risk-top tone-${risk.level}">
-      <div class="risk-level"><span class="risk-dot"></span><span class="risk-label">${escapeHtml(risk.label)}</span></div>
+      <div class="risk-level"><span class="risk-label">${escapeHtml(risk.label)}</span><span class="risk-suffix">风险</span></div>
       <p class="risk-summary">${escapeHtml(risk.summary)}</p>
       <div class="meter" role="img" aria-label="风险等级：${escapeHtml(risk.label)}">${segs}</div>
     </div>
-    <ul class="mini-signals">${top.map((s) => `<li class="lvl-${s.level}">${icon(signalIcon(s.level))}<span>${escapeHtml(s.title)}</span></li>`).join('')}</ul>
-    <a class="text-link" href="#risk">查看全部 ${risk.signals.length} 项信号 ${icon('arrow')}</a>
+    <ul class="mini-signals">${top.map((s) => `<li class="lvl-${s.level}"><span class="sq" aria-hidden="true"></span><span>${escapeHtml(s.title)}</span></li>`).join('')}</ul>
+    <a class="text-link" href="#risk">查看全部 ${risk.signals.length} 项信号 <span aria-hidden="true">→</span></a>
   </div>`;
 }
 
@@ -1399,7 +1402,7 @@ function renderStackCard() {
     const label = fam === 'v4' ? 'IPv4' : 'IPv6';
     if (!p) {
       const loading = state.phase !== 'done';
-      return `<div class="stack-row"><div class="stack-top"><span class="fam-badge fam-${fam}">${label}</span><span class="stack-absent">${loading ? '检测中…' : `未检测到 ${label} 出口`}</span></div></div>`;
+      return `<div class="stack-row"><div class="stack-top"><span class="fam-label fam-${fam}">${label}</span><span class="stack-absent">${loading ? '检测中…' : `未检测到 ${label} 出口`}</span></div></div>`;
     }
     const d = p.data;
     const metaParts = [];
@@ -1409,7 +1412,7 @@ function renderStackCard() {
     if (d.isp || d.org) metaParts.push(`<span>${escapeHtml(d.isp || d.org)}</span>`);
     if (d.asn) metaParts.push(`<span class="asn-tag">${escapeHtml(d.asn)}</span>`);
     return `<div class="stack-row">
-      <div class="stack-top"><span class="fam-badge fam-${fam}">${label}</span><span class="stack-ip">${escapeHtml(p.ip)}</span><button class="copy-mini" type="button" data-copy="${escapeHtml(p.ip)}" aria-label="复制 ${label} 地址" title="复制 ${label} 地址">${icon('copy')}</button></div>
+      <div class="stack-top"><span class="fam-label fam-${fam}">${label}</span><span class="stack-ip">${escapeHtml(p.ip)}</span><button class="copy-mini" type="button" data-copy="${escapeHtml(p.ip)}" aria-label="复制 ${label} 地址" title="复制 ${label} 地址">${icon('copy')}</button></div>
       <div class="stack-meta">${metaParts.join('') || '<span class="muted">暂无归属数据</span>'}</div>
     </div>`;
   }).join('');
@@ -1418,8 +1421,8 @@ function renderStackCard() {
   const foot = cfExtra
     ? `<div class="stack-foot"><span>CF 边缘 ${escapeHtml(cfExtra.colo || '—')}</span><span>${escapeHtml(cfExtra.tls || '—')}</span><span>${escapeHtml(cfExtra.http || '—')}</span><span>WARP ${escapeHtml(cfExtra.warp || '—')}</span></div>`
     : '';
-  root.innerHTML = `<div class="card-pad">
-    <div class="side-head"><span class="kicker">双栈出口</span><span class="pill pill-ghost">IPv4 / IPv6</span></div>
+  root.innerHTML = `<div class="side-inner">
+    <div class="kicker-row"><span class="kicker">双栈出口</span><span class="tag tag-neutral">IPv4 / IPv6</span></div>
     <div class="stack-rows">${rows}</div>${foot}
   </div>`;
 }
@@ -1428,9 +1431,9 @@ function sourceAgreementHtml() {
   const c = state.consensus;
   if (!c || !c.primaryFamily) {
     if (state.phase === 'done') {
-      return `<div class="consensus"><span class="consensus-ico high">${icon('x')}</span><div class="consensus-main"><div class="consensus-title">所有 IP 数据源均未成功返回</div><p class="consensus-sub">可能是当前网络限制了这些公共 API、广告拦截插件拦截了请求，或服务暂时不可用。DNS、WebRTC 与浏览器指纹检测不依赖这些 IP 数据源，仍可正常查看。</p></div></div>`;
+      return `<div class="consensus high"><span class="consensus-ico high">${icon('x')}</span><div class="consensus-main"><div class="consensus-title">所有 IP 数据源均未成功返回</div><p class="consensus-sub">可能是当前网络限制了这些公共 API、广告拦截插件拦截了请求，或服务暂时不可用。DNS、WebRTC 与浏览器指纹检测不依赖这些 IP 数据源，仍可正常查看。</p></div></div>`;
     }
-    return `<div class="consensus"><span class="consensus-ico neutral"><span class="spinner"></span></span><div class="consensus-main"><div class="consensus-title">正在并行请求多个数据源…</div><p class="consensus-sub">结果会随着每个数据源返回实时更新，单个源超时不会阻塞其他源。</p></div></div>`;
+    return `<div class="consensus neutral"><span class="consensus-ico neutral"><span class="spinner"></span></span><div class="consensus-main"><div class="consensus-title">正在并行请求多个数据源…</div><p class="consensus-sub">结果会随着每个数据源返回实时更新，单个源超时不会阻塞其他源。</p></div></div>`;
   }
   const p = state.profiles.primary;
   const ag = p.agreement;
@@ -1476,7 +1479,7 @@ function sourceAgreementHtml() {
     title = '出口 IP 一致';
     sub = `${cons.count}/${cons.total} 个数据源返回同一个地址（${escapeHtml(cons.ip)}），但暂无可用的归属字段。`;
   }
-  return `<div class="consensus"><span class="consensus-ico ${cls}">${icon(ico)}</span><div class="consensus-main"><div class="consensus-title">${escapeHtml(title)}</div><p class="consensus-sub">${sub}</p><div class="chips">${chips.join('')}</div></div></div>`;
+  return `<div class="consensus ${cls || 'ok'}"><span class="consensus-ico ${cls}">${icon(ico)}</span><div class="consensus-main"><div class="consensus-title">${escapeHtml(title)}</div><p class="consensus-sub">${sub}</p><div class="chips">${chips.join('')}</div></div></div>`;
 }
 
 function sourceRowHtml(src) {
@@ -1576,14 +1579,14 @@ function renderDns() {
     if (r.status === 'ok') {
       if (r.ecs) {
         const rel = ecsRelated(r.ecs);
-        ecsHtml = `<span class="pill pill-warn">${escapeHtml(r.ecs)}${rel ? ' · 同出口子网' : ''}</span>`;
+        ecsHtml = `<span class="tag tag-warn">${escapeHtml(r.ecs)}${rel ? ' · 同出口子网' : ''}</span>`;
       } else {
-        ecsHtml = '<span class="pill pill-ok">未携带</span>';
+        ecsHtml = '<span class="tag tag-ok">未携带</span>';
       }
     }
     const latHtml = r.status === 'ok' && r.latency != null ? `<span class="mono">${escapeHtml(fmtMs(r.latency))}</span>` : '<span class="muted">—</span>';
     const errHtml = r.status === 'error' ? `<div class="dns-error">${escapeHtml((r.error && (r.error.message || r.error.label)) || '请求失败')}</div>` : '';
-    return `<div class="dns-tile ${r.status === 'error' ? 'is-error' : ''}">
+    return `<div class="dns-tile dns-${r.id} ${r.status === 'error' ? 'is-error' : ''}">
       <div class="dns-head"><div><div class="dns-name">${escapeHtml(r.fullName)}</div><div class="dns-host mono">${escapeHtml(r.host)}</div></div>${status}</div>
       <div class="dns-rows">
         <div class="dns-row"><span>解析器出口 IP</span><span>${ipHtml}</span></div>
@@ -1614,7 +1617,7 @@ function renderWebRtc() {
       const mismatch = c.isPublic && wa.hasExits && !wa.exits.includes(normIp(c.address));
       let note = '—';
       let noteCls = '';
-      if (c.isMdns) note = 'mDNS 隐藏 · 本地主机';
+      if (c.isMdns) note = 'mDNS 隐藏';
       else if (c.isPublic && c.type === 'host') { note = '公网主机地址'; noteCls = 'warn'; }
       else if (c.isPublic) { note = mismatch ? '与出口不一致' : '与出口一致'; noteCls = mismatch ? 'high' : ''; }
       else if (c.isIp) note = '私有 / 本地地址';
@@ -1676,7 +1679,7 @@ function renderRiskDetail(risk) {
     <div class="signal-body"><div class="signal-title">${escapeHtml(s.title)}<span class="signal-tag">${signalLabel(s.level)}</span></div><p>${escapeHtml(s.detail)}</p></div>
   </li>`).join('');
   root.innerHTML = `<div class="risk-detail-head"><div class="risk-top tone-${risk.level}">
-      <div class="risk-level"><span class="risk-dot"></span><span class="risk-label">${escapeHtml(risk.label)}</span></div>
+      <div class="risk-level"><span class="risk-label">${escapeHtml(risk.label)}</span><span class="risk-suffix">风险</span></div>
       <p class="risk-summary">${escapeHtml(risk.summary)}</p>
       <div class="meter" role="img" aria-label="风险等级：${escapeHtml(risk.label)}">${segs}</div>
     </div></div>
@@ -1714,6 +1717,7 @@ function renderFingerprint() {
     ['平台', `<span class="mono">${escapeHtml(fp.platform)}</span>`, ''],
     ['浏览器语言', `<span class="mono">${escapeHtml(fp.languages.join(', ') || '—')}</span>`, ''],
     ['系统时区', `<span class="mono">${escapeHtml(fp.timezone.id || '—')}</span> · ${escapeHtml(fp.timezone.offsetLabel || '—')}${tzTag ? `<span class="kv-tags">${tzTag}</span>` : ''}`, ''],
+    ['时区偏移', `<span class="mono">${escapeHtml(fp.timezone.offsetLabel || '—')}</span>`, ''],
     ['屏幕', `<span class="mono">${escapeHtml(screenStr)}</span>`, ''],
     ['视口', `<span class="mono">${fp.viewport.w} × ${fp.viewport.h}</span>`, ''],
     ['CPU 逻辑线程', `<span class="mono">${escapeHtml(fp.hardwareConcurrency == null ? '未提供' : String(fp.hardwareConcurrency))}</span>`, ''],
@@ -1727,8 +1731,8 @@ function renderFingerprint() {
   ];
   const kvHtml = rows.map(([label, value, cls]) => `<div class="kv ${cls}"><span class="kv-label">${escapeHtml(label)}</span><span class="kv-value">${value}</span></div>`).join('');
   root.innerHTML = `<div class="fp-hero">
-      <div><span class="kicker">本地指纹 ID</span><div class="fp-id mono" id="fp-id">${escapeHtml(formatFpId(fp.fpId))}</div><p class="fp-note">由 UA、平台、语言、时区、屏幕、CPU / 内存、WebGL 与 Canvas 哈希在本地组合后哈希得到；不会上传，也不会写入存储。相同设备与浏览器通常保持稳定，更换浏览器或隐私插件后会变化。</p></div>
-      <button class="btn btn-sm" type="button" data-copy="${escapeHtml(fp.fpId)}"><span>复制 ID</span></button>
+      <div><span class="kicker">本地指纹 ID</span><div class="fp-id" id="fp-id">${escapeHtml(formatFpId(fp.fpId))}</div><p class="fp-note">由 UA、平台、语言、时区、屏幕、CPU / 内存、WebGL 与 Canvas 哈希在本地组合后哈希得到；不会上传，也不会写入存储。相同设备与浏览器通常保持稳定，更换浏览器或隐私插件后会变化。</p></div>
+      <button class="btn btn-dark btn-sm" type="button" data-copy="${escapeHtml(fp.fpId)}">${icon('copy')}<span>复制 ID</span></button>
     </div>
     <div class="kv-grid">${kvHtml}</div>`;
 }
@@ -1849,7 +1853,7 @@ function initTheme() {
     btn.setAttribute('aria-label', label);
     btn.title = label;
     const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', theme === 'dark' ? '#090d11' : '#f3f0e8');
+    if (meta) meta.setAttribute('content', '#052962');
   };
   apply(document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light', false);
   btn.addEventListener('click', () => {
@@ -1905,6 +1909,12 @@ async function runAll() {
 
 function init() {
   initTheme();
+  const dateEl = $('#today-date');
+  if (dateEl) {
+    try {
+      dateEl.textContent = new Intl.DateTimeFormat('zh-CN', { year: 'numeric', month: 'long', day: 'numeric', weekday: 'short' }).format(new Date());
+    } catch { /* keep static fallback */ }
+  }
   document.addEventListener('click', onDocumentClick);
   const rerun = $('#rerun');
   if (rerun) rerun.addEventListener('click', () => { runAll(); });

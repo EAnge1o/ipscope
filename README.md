@@ -7,7 +7,7 @@
 - 线上地址：<https://eange1o.github.io/ipscope/>
 - 源码仓库：<https://github.com/EAnge1o/ipscope>
 - 技术栈：原生 HTML + CSS + JavaScript，**零依赖、零构建、零后端、零 Cookie、零统计脚本**
-- 界面：中文为主，卡片式、响应式，浅色 / 深色主题（默认跟随系统，可手动切换并记忆在本机）
+- 界面：参考 [The Guardian Design System](https://design.theguardian.com/) 的编辑设计语言——衬线大标题、品牌蓝 `#052962`、高亮黄 `#FFE500`、五大板块色、细线分隔与 lozenge 按钮；自托管开源字体，不请求 Google Fonts；中文为主，响应式，浅色 / 深色主题（默认跟随系统，可手动切换并记忆在本机）
 
 ![IPScope 桌面端浅色主题](screenshots/desktop-light.jpg)
 
@@ -39,6 +39,23 @@
 | ![深色主题](screenshots/desktop-dark.jpg) | ![移动端](screenshots/mobile-light.jpg) |
 
 更多移动端截图见 [`screenshots/`](screenshots/)。
+
+## 设计系统
+
+2027-01-01 的前端重做以 [design.theguardian.com](https://design.theguardian.com/) 为参考，只借鉴其公开的编辑设计语言，不使用 Guardian 的商标、logo、roundel 或专有字体文件：
+
+| 维度 | 做法 |
+| --- | --- |
+| 色彩 | 品牌蓝 `#052962` / 深蓝 `#041F4A`、高亮黄 `#FFE500` / `#FFBB50`、中性色 `#121212 / #333333 / #707070 / #DCDCDC / #EDEDED / #F6F6F6 / #FFFFFF`，以及五大板块色：News `#C70000`、Opinion `#E05E00`、Sport `#0084C6`、Culture `#A1845C`、Lifestyle `#BB3B80`；每个板块配有深色、浅色与 faded 背景 |
+| 标题与正文 | 英文标题与数字使用开源的 **Fraunces** 可变衬线体（高对比、大字号光学尺寸，接近 Guardian Headline 的编辑气质）；中文标题使用 **Noto Serif SC** 子集（重命名为 `IPScope Serif SC`，粗宋体标题）；UI、数据与正文使用 **Inter** 可变无衬线体；IP、哈希、坐标等技术值使用等宽字体 |
+| 字体加载 | 三套字体全部放在 `assets/fonts/` 自托管（`fraunces-var.woff2` 约 121 KB、`inter-var.woff2` 约 48 KB、`ipscope-serif-sc-subset.woff2` 约 300 KB），`font-display: swap` 并预加载标题字体；**没有任何第三方字体请求**。中文子集只包含当前页面用到的字符，新增中文文案时若出现缺字会自动回退到系统的 Noto Serif SC / 宋体 |
+| 版式 | 最大宽度 1300px，12 栏 / 20px 间距的编辑网格；每个板块是白底、1px `#DCDCDC` 边框、顶部 4px 板块色粗线的 flat container，无圆角、无阴影、无渐变 |
+| 字体层级 | 报头 `IPScope` 大字标 + 黄色方点；主标题 `h1` 与各板块 `h2` 用衬线体并配黄色下划线/高亮；板块小标题（kicker）用带字距的粗体大写无衬线并着板块色；导语与正文用无衬线 |
+| 高亮与组件 | 出口 IP 放在 `#FFE500` 黄色高亮块上（`box-decoration-break: clone`，长 IPv6 换行时逐行高亮）；指纹 ID 使用整块黄色底；风险等级用大号衬线字 + 四格矩形 meter；标签为 2px 小圆角方形 tag（非胶囊）；分隔用 1px 细线与表头 2px 黑线；按钮为 Guardian 风格 lozenge（全圆角胶囊）：主操作黄底黑字、次操作描边、指纹块内黑底黄字；主题切换为圆形按钮 |
+| 主题 | 浅色为报纸白纸 `#FFFFFF` + 新闻纸灰 `#F6F6F6`；深色为「夜版」`#121212` / `#1B1B1B`，黄色高亮块与品牌蓝页脚保持不变，板块色切换为亮色变体以保证对比度 |
+| 响应式 | ≤1080px 出口主卡占满 12 栏、风险与双栈并排；≤900px 报头上下堆叠、DNS 单列；≤820px 数据源表格转为卡片、详情 2×2；≤700px 移动端布局（顶部蓝条、横向滚动导航、简报 2×2、单列侧卡）；375px 下无横向溢出 |
+
+字体许可：Fraunces、Inter、Noto Serif SC 均为 SIL Open Font License 1.1，许可全文见 [`assets/fonts/LICENSES.txt`](assets/fonts/LICENSES.txt)。
 
 ## 本地运行
 
@@ -165,11 +182,11 @@ python -m http.server 8080
 - **DNS**：任一解析器失败只影响自己的卡片；三个都失败时显示「DoH 检测不可用」，并明确说明这不等于 DNS 泄露。
 - **WebRTC**：浏览器不支持、没有 STUN 响应、只拿到 mDNS 候选、只拿到私有地址分别有独立文案；不会卡住页面。
 - **指纹**：WebGL 不可用、`deviceMemory` / `userAgentData` 缺失、`screen.width` 为 0（部分内嵌浏览器）均有兜底显示。
-- **CSP**：页面通过 `<meta http-equiv="Content-Security-Policy">` 把 `connect-src` 限制在上述 API 域名，`script-src 'self'`，没有内联脚本、没有外部字体 / 图片 / 统计脚本。
+- **CSP**：页面通过 `<meta http-equiv="Content-Security-Policy">` 把 `connect-src` 限制在上述 API 域名，`script-src 'self'`，`font-src 'self'`，没有内联脚本、没有外部字体 / 图片 / 统计脚本。
 
 ## 隐私声明
 
-- 没有后端、没有 Cookie、没有统计 / 广告 / 埋点脚本、没有外部字体与图片请求。
+- 没有后端、没有 Cookie、没有统计 / 广告 / 埋点脚本、没有外部字体与图片请求；Fraunces、Inter 与中文标题字体子集都由本站同源提供。
 - 唯一写入本机存储的是 `localStorage["ipscope-theme"]`（主题偏好），不会发送给任何人。
 - 所有 `fetch` 都使用 `credentials: 'omit'`、`referrerPolicy: 'no-referrer'`、`cache: 'no-store'`，不向第三方 API 发送 Cookie 或来源页面。
 - 你的 IP 与浏览器请求头（如 User-Agent）对下列第三方服务可见，并受其隐私政策约束：`ipwho.is`、`api.ipapi.is`、`api.country.is`、`www.cloudflare.com`、`api64.ipify.org`、`ipv4.icanhazip.com`、`ipv6.icanhazip.com`、`api.iplocation.net`、`dns.alidns.com`、`cloudflare-dns.com`、`dns.google`，以及 STUN 服务器 `stun.cloudflare.com`、`stun.l.google.com`、`stun1.l.google.com`。
@@ -201,14 +218,15 @@ python -m http.server 8080
 
 ```text
 ipscope/
-├── index.html                  # 页面骨架、静态标题与说明、CSP
-├── styles.css                  # 设计系统、深浅主题、响应式布局
+├── index.html                  # 页面骨架、报头 / 导航 / 各板块标题、CSP
+├── styles.css                  # Guardian 风格设计系统、深浅主题、响应式布局
 ├── app.js                      # 数据源、共识算法、DNS / WebRTC / 指纹 / 风险与渲染
 ├── theme.js                    # 首屏前同步应用主题，避免闪烁
-├── favicon.svg                 # 雷达图标
+├── favicon.svg                 # 品牌蓝 + 高亮黄的雷达图标
+├── assets/fonts/               # 自托管字体：Fraunces、Inter、Noto Serif SC 子集与许可
 ├── .nojekyll                   # 关闭 Jekyll 处理
 ├── .github/workflows/pages.yml # GitHub Pages 自动部署
-├── screenshots/                # 线上实测截图
+├── screenshots/                # 线上实测截图（桌面 / 移动 / 深浅主题）
 ├── LICENSE                     # MIT
 └── README.md
 ```
@@ -238,7 +256,8 @@ ipscope/
 - 纯前端无法做真正的 DNS 泄露测试（原因见上）；也无法可靠判定所有代理 / VPN，风险信号只是启发式提示。
 - WebRTC 结果受浏览器版本、隐私设置、扩展、防火墙与 UDP 可达性影响；没有候选地址不等于绝对安全。
 - 屏幕、设备内存、Client Hints 等字段在不同浏览器中可能缺失或被隐私保护屏蔽；内嵌浏览器可能报告 `screen.width = 0`。
-- 样式使用 `color-mix()` 等现代 CSS 特性；旧浏览器可能只丢失少量边框色，不影响功能。建议使用近两年的 Chrome / Edge / Firefox / Safari。
+- 样式使用 `color-mix()`、可变字体、`box-decoration-break` 等现代 CSS 特性；旧浏览器可能只丢失少量边框色，不影响功能。建议使用近两年的 Chrome / Edge / Firefox / Safari。
+- 中文标题字体子集仅覆盖当前页面出现的汉字（约 650 个）；如果后续新增文案出现缺字，会回退到系统已安装的 Noto Serif SC / 宋体，不会显示方块。新增大量中文标题时建议重新生成子集（`pyftsubset`）。
 
 ## License
 
