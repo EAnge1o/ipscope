@@ -2,7 +2,7 @@
    IPScope — The Network Edition
    Editorial design language in the spirit of the Guardian design
    system: flat paper, strong serif display, pillar colours,
-   yellow highlights, thin rules and lozenge buttons.
+   dark-blue highlights, thin rules and lozenge buttons.
    Self-hosted open fonts, no trackers, no external requests.
    ============================================================ */
 
@@ -33,65 +33,67 @@
 :root {
   color-scheme: dark;
 
-  /* Brand & pillar palette — night edition, yellow stays yellow */
-  --brand-blue: #052962;
-  --brand-dark: #041f4a;
+  /* Unified dark-navy palette: deep navy surfaces, dark-blue accents, no yellow */
+  --brand-blue: #1b4b91;
+  --brand-dark: #071120;
   --brand-pastel: #506991;
-  --yellow: #ffe500;
-  --yellow-dark: #ffbb50;
+  --accent: #1b4b91;
+  --accent-2: #2f66b3;
+  --accent-hover: #2459a8;
+  --accent-soft: #8fb4f0;
 
   /* Neutrals */
-  --ink: #f6f6f6;
-  --ink-2: #d4d4d4;
-  --muted: #a3a3a3;
-  --faint: #7a7a7a;
-  --line: #3a3a3a;
-  --line-soft: #2a2a2a;
-  --paper: #1b1b1b;
-  --page: #121212;
-  --code-bg: #262626;
+  --ink: #eef2f8;
+  --ink-2: #c3cedf;
+  --muted: #8c9bb2;
+  --faint: #627089;
+  --line: #24324a;
+  --line-soft: #1a263b;
+  --paper: #111a2b;
+  --page: #0a111c;
+  --code-bg: #16233a;
 
-  /* Pillar colours (bright variants for dark surfaces) */
-  --news: #ff4e36;
-  --news-dark: #ff7a68;
-  --news-faded: #2c1815;
+  /* Section accents — blue-family shades for a unified tone */
+  --news: #6a9be6;
+  --news-dark: #93b8f2;
+  --news-faded: #14243d;
 
-  --opinion: #ff7f0f;
-  --opinion-dark: #ffa04d;
-  --opinion-faded: #2c1f13;
+  --opinion: #4f82cc;
+  --opinion-dark: #7da8e8;
+  --opinion-faded: #13203a;
 
-  --sport: #00b2ff;
-  --sport-dark: #66ccff;
-  --sport-faded: #10232d;
+  --sport: #5b90dc;
+  --sport-dark: #8cb4ef;
+  --sport-faded: #14243e;
 
-  --culture: #eacca0;
-  --culture-dark: #f2dcc0;
-  --culture-faded: #2a2419;
+  --culture: #7c9fd6;
+  --culture-dark: #a3bfe8;
+  --culture-faded: #17243b;
 
-  --lifestyle: #ffabdb;
-  --lifestyle-dark: #ffc6e8;
-  --lifestyle-faded: #2c1925;
+  --lifestyle: #4677c2;
+  --lifestyle-dark: #7aa3e4;
+  --lifestyle-faded: #131f38;
 
-  --green: #5bd45e;
-  --green-dark: #8fe491;
-  --green-faded: #152518;
+  --green: #5fc79a;
+  --green-dark: #7ed9b3;
+  --green-faded: #10261f;
 
-  /* Risk scale */
-  --risk-low: #6fdd72;
-  --risk-guarded: #ffbb50;
-  --risk-medium: #ff7f0f;
-  --risk-high: #ff4e36;
-  --risk-unknown: #a3a3a3;
-  --risk-low-faded: #152518;
-  --risk-guarded-faded: #2b2414;
-  --risk-medium-faded: #2c1f13;
-  --risk-high-faded: #2c1815;
-  --risk-unknown-faded: #222222;
+  /* Risk scale — muted semantic accents on navy */
+  --risk-low: #6fd3a3;
+  --risk-guarded: #e0b25c;
+  --risk-medium: #e08a4a;
+  --risk-high: #e57373;
+  --risk-unknown: #8c9bb2;
+  --risk-low-faded: #10261f;
+  --risk-guarded-faded: #292417;
+  --risk-medium-faded: #2a1f16;
+  --risk-high-faded: #2a1a1c;
+  --risk-unknown-faded: #162033;
 
   --on-blue: #ffffff;
-  --on-blue-muted: #c7d2e6;
-  --topbar-bg: #052962;
-  --footer-bg: #041f4a;
+  --on-blue-muted: #9db2d1;
+  --topbar-bg: #081426;
+  --footer-bg: #071120;
 
   --font-display: "Fraunces", "IPScope Serif SC", "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", "SimSun", Georgia, serif;
   --font-sans: "Inter", "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
@@ -119,7 +121,7 @@ body {
   overflow-x: hidden;
 }
 
-::selection { background: var(--yellow); color: #121212; }
+::selection { background: var(--accent); color: #ffffff; }
 
 a { color: inherit; }
 button, input, select, textarea { font: inherit; color: inherit; }
@@ -143,8 +145,8 @@ button { -webkit-tap-highlight-color: transparent; }
   left: 16px;
   z-index: 200;
   padding: 10px 16px;
-  background: var(--yellow);
-  color: #121212;
+  background: var(--accent);
+  color: #ffffff;
   font-weight: 750;
   text-decoration: none;
   transition: top .2s;
@@ -174,14 +176,14 @@ button { -webkit-tap-highlight-color: transparent; }
 .btn .ico { width: 14px; height: 14px; }
 .btn-sm { height: 32px; padding: 0 12px; font-size: 12px; gap: 6px; }
 
-.btn-yellow { background: var(--yellow); border-color: var(--yellow); color: #121212; }
-.btn-yellow:hover { background: var(--yellow-dark); border-color: var(--yellow-dark); color: #121212; }
+.btn-accent { background: var(--accent); border-color: #3b6fbd; color: #ffffff; }
+.btn-accent:hover { background: var(--accent-hover); border-color: #5a8ad6; color: #ffffff; }
 
 .btn-outline { background: transparent; border-color: var(--ink); color: var(--ink); }
 .btn-outline:hover { background: var(--ink); color: var(--paper); }
 
-.btn-dark { background: #121212; border-color: #121212; color: var(--yellow); }
-.btn-dark:hover { background: #ffffff; border-color: #121212; color: #121212; }
+.btn-dark { background: #071426; border-color: #071426; color: #ffffff; }
+.btn-dark:hover { background: #ffffff; border-color: #ffffff; color: #071426; }
 
 .btn.is-done { background: var(--green-faded); border-color: var(--green-dark); color: var(--green-dark); }
 
@@ -192,6 +194,7 @@ button { -webkit-tap-highlight-color: transparent; }
 .topbar {
   background: var(--topbar-bg);
   color: var(--on-blue);
+  border-bottom: 1px solid var(--line-soft);
 }
 .topbar-inner {
   max-width: 1300px;
@@ -270,7 +273,7 @@ button { -webkit-tap-highlight-color: transparent; }
   width: .17em;
   height: .17em;
   margin-left: .07em;
-  background: var(--yellow);
+  background: var(--accent-2);
   vertical-align: .06em;
 }
 .masthead-kicker {
@@ -537,10 +540,10 @@ button { -webkit-tap-highlight-color: transparent; }
 .tag-warn { background: var(--risk-medium-faded); color: var(--risk-medium); }
 .tag-high { background: var(--risk-high-faded); color: var(--risk-high); }
 .tag-info { background: var(--sport-faded); color: var(--sport-dark); }
-.tag-solid { background: var(--ink); color: var(--paper); }
+.tag-solid { background: var(--accent); color: #ffffff; }
 .tag-blue { background: var(--brand-blue); color: #ffffff; }
-.tag-red { background: #c70000; color: #ffffff; }
-.tag-yellow { background: var(--yellow); color: #121212; }
+.tag-red { background: var(--accent-2); color: #ffffff; }
+.tag-accent { background: var(--accent); color: #ffffff; }
 
 .kicker-row {
   display: flex;
@@ -577,8 +580,8 @@ button { -webkit-tap-highlight-color: transparent; }
   font-size: clamp(28px, 6.4vw, 78px);
   line-height: 1.08;
   letter-spacing: -.035em;
-  color: #121212;
-  background: var(--yellow);
+  color: #f7faff;
+  background: var(--accent);
   padding: 2px 12px 7px;
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
@@ -634,8 +637,8 @@ button { -webkit-tap-highlight-color: transparent; }
   height: 26px;
   padding: 0 7px;
   border-radius: 2px;
-  background: var(--ink);
-  color: var(--paper);
+  background: var(--accent);
+  color: #ffffff;
   font-family: var(--font-sans);
   font-size: 11.5px;
   font-weight: 800;
@@ -813,7 +816,7 @@ button { -webkit-tap-highlight-color: transparent; }
   font-weight: 750;
   color: var(--ink);
   text-decoration: none;
-  border-bottom: 2px solid var(--yellow);
+  border-bottom: 2px solid var(--accent-2);
 }
 .text-link:hover { color: var(--pillar, var(--news)); border-bottom-color: currentColor; }
 
@@ -1238,22 +1241,22 @@ button { -webkit-tap-highlight-color: transparent; }
   gap: 16px;
   padding: 18px 20px 20px;
   margin-bottom: 18px;
-  background: var(--yellow);
-  color: #121212;
+  background: var(--accent);
+  color: #f5f8ff;
 }
 .fp-hero > div { flex: 1 1 320px; min-width: 0; }
-.fp-hero .kicker { margin-bottom: 4px; color: #121212; }
+.fp-hero .kicker { margin-bottom: 4px; color: var(--accent-soft); }
 .fp-id {
   font-family: var(--font-display);
   font-weight: 900;
   font-size: clamp(30px, 4.2vw, 48px);
   line-height: 1.1;
   letter-spacing: -.03em;
-  color: #121212;
+  color: #ffffff;
   overflow-wrap: anywhere;
   font-variation-settings: "opsz" 144, "SOFT" 0, "WONK" 0;
 }
-.fp-note { margin: 8px 0 0; max-width: 80ch; font-size: 12.5px; line-height: 1.6; color: #333333; }
+.fp-note { margin: 8px 0 0; max-width: 80ch; font-size: 12.5px; line-height: 1.6; color: #d3e1f8; }
 
 .kv-grid {
   display: grid;
@@ -1293,7 +1296,7 @@ button { -webkit-tap-highlight-color: transparent; }
 .tag-mini.info { background: var(--sport-faded); color: var(--sport-dark); }
 
 /* ---------- footer ---------- */
-.footer { margin-top: 20px; background: var(--footer-bg); color: #ffffff; }
+.footer { margin-top: 20px; background: var(--footer-bg); color: #ffffff; border-top: 1px solid var(--line-soft); }
 .footer-inner { max-width: 1300px; margin: 0 auto; padding: 36px 20px 28px; }
 .footer-top {
   display: flex;
@@ -1321,10 +1324,10 @@ button { -webkit-tap-highlight-color: transparent; }
   font-weight: 800;
   letter-spacing: .12em;
   text-transform: uppercase;
-  color: var(--yellow);
+  color: var(--accent-soft);
 }
 .footer-cols a { font-size: 13px; font-weight: 500; color: #ffffff; text-decoration: none; }
-.footer-cols a:hover { color: var(--yellow); text-decoration: underline; }
+.footer-cols a:hover { color: var(--accent-soft); text-decoration: underline; }
 .footer-note {
   margin-top: 26px;
   padding: 14px 16px;
@@ -1365,10 +1368,10 @@ button { -webkit-tap-highlight-color: transparent; }
   bottom: 16px;
   z-index: 200;
   padding: 14px 18px;
-  background: #121212;
-  color: var(--yellow);
+  background: #071120;
+  color: #ffffff;
   font-size: 13.5px;
-  border-left: 4px solid var(--yellow);
+  border-left: 4px solid var(--accent-2);
 }
 
 /* ---------- entrance motion ---------- */
@@ -1501,7 +1504,7 @@ button { -webkit-tap-highlight-color: transparent; }
   .detail:last-child { border-bottom: 0; }
   .detail:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
   .lead-actions .btn { height: 32px; padding: 0 11px; }
-  .topbar-actions .btn-yellow { padding: 0 12px; }
-  .topbar-actions .btn-yellow span { display: none; }
-  .topbar-actions .btn-yellow { width: 34px; height: 34px; padding: 0; }
+  .topbar-actions .btn-accent { padding: 0 12px; }
+  .topbar-actions .btn-accent span { display: none; }
+  .topbar-actions .btn-accent { width: 34px; height: 34px; padding: 0; }
 }

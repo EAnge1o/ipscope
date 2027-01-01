@@ -5,15 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>IPScope · IP 检测与隐私自检</title>
   <meta name="description" content="IPScope：干净、无广告、无追踪的 IP 检测工具。查看出口 IP、地理位置、运营商 / ASN、时区，并检测 DNS、WebRTC、浏览器指纹与代理 / VPN 风险信号。">
-  <meta name="theme-color" content="#052962">
+  <meta name="theme-color" content="#081426">
   <meta name="referrer" content="no-referrer">
   <meta name="color-scheme" content="dark">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://ipwho.is https://api.ipapi.is https://api.country.is https://www.cloudflare.com https://api64.ipify.org https://ipv4.icanhazip.com https://ipv6.icanhazip.com https://api.iplocation.net https://dns.alidns.com https://cloudflare-dns.com https://dns.google; base-uri 'none'; form-action 'none'">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/fraunces-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/ipscope-serif-sc-subset.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=7">
-  <script src="app.js?v=7" defer></script>
+  <link rel="stylesheet" href="styles.css?v=8">
+  <script src="app.js?v=8" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">跳到主要内容</a>
@@ -29,7 +29,7 @@
         </div>
         <div class="topbar-actions">
           <span class="topbar-date" id="today-date">2027年1月1日</span>
-          <button class="btn btn-yellow" id="rerun" type="button" title="重新运行全部检测">
+          <button class="btn btn-accent" id="rerun" type="button" title="重新运行全部检测">
             <svg class="ico ico-refresh" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.5-4.5L4 8"/><path d="M4 4v4h4"/><path d="M4 13a8 8 0 0 0 14.5 4.5L20 16"/><path d="M20 20v-4h-4"/></svg>
             <span>重新检测</span>
           </button>

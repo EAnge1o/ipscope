@@ -457,7 +457,7 @@ function normalizeIpOnly(ip, extra = {}) {
 
 const SOURCE_DEFS = [
   {
-    id: 'ipwho', name: 'ipwho.is', host: 'ipwho.is · 综合归属', badge: 'W', color: '#c70000', ink: '#ffffff',
+    id: 'ipwho', name: 'ipwho.is', host: 'ipwho.is · 综合归属', badge: 'W', color: '#2456a6', ink: '#ffffff',
     run: async () => {
       const { data: d, latency } = await fetchWithTimeout('https://ipwho.is/', { timeout: SOURCE_TIMEOUT });
       if (!d || d.success === false || !d.ip) throw parseError((d && d.message) || '未返回 IP');
@@ -465,7 +465,7 @@ const SOURCE_DEFS = [
     },
   },
   {
-    id: 'ipapi-is', name: 'ipapi.is', host: 'api.ipapi.is · 综合归属', badge: 'is', color: '#052962', ink: '#ffffff',
+    id: 'ipapi-is', name: 'ipapi.is', host: 'api.ipapi.is · 综合归属', badge: 'is', color: '#1a3f7a', ink: '#ffffff',
     run: async () => {
       const { data: d, latency } = await fetchWithTimeout('https://api.ipapi.is/', { timeout: SOURCE_TIMEOUT });
       if (!d || !d.ip) throw parseError('未返回 IP');
@@ -473,7 +473,7 @@ const SOURCE_DEFS = [
     },
   },
   {
-    id: 'cf-trace', name: 'Cloudflare Trace', host: 'cloudflare.com/cdn-cgi/trace', badge: 'CF', color: '#bd5318', ink: '#ffffff',
+    id: 'cf-trace', name: 'Cloudflare Trace', host: 'cloudflare.com/cdn-cgi/trace', badge: 'CF', color: '#2f66b3', ink: '#ffffff',
     run: async () => {
       const { data: text, latency } = await fetchWithTimeout('https://www.cloudflare.com/cdn-cgi/trace', { timeout: SOURCE_TIMEOUT, responseType: 'text' });
       const map = parseTrace(text);
@@ -482,7 +482,7 @@ const SOURCE_DEFS = [
     },
   },
   {
-    id: 'country-is', name: 'country.is', host: 'api.country.is · 国家', badge: 'C', color: '#6b5840', ink: '#ffffff',
+    id: 'country-is', name: 'country.is', host: 'api.country.is · 国家', badge: 'C', color: '#3a5f96', ink: '#ffffff',
     run: async () => {
       const { data: d, latency } = await fetchWithTimeout('https://api.country.is/', { timeout: SOURCE_TIMEOUT });
       if (!d || !d.ip) throw parseError('未返回 IP');
@@ -492,7 +492,7 @@ const SOURCE_DEFS = [
     },
   },
   {
-    id: 'ipify', name: 'ipify', host: 'api64.ipify.org · 出口 IP', badge: 'ip', color: '#0084c6', ink: '#ffffff',
+    id: 'ipify', name: 'ipify', host: 'api64.ipify.org · 出口 IP', badge: 'ip', color: '#1f5aa8', ink: '#ffffff',
     run: async () => {
       const { data: d, latency } = await fetchWithTimeout('https://api64.ipify.org?format=json', { timeout: SOURCE_TIMEOUT });
       if (!d || !d.ip) throw parseError('未返回 IP');
@@ -500,7 +500,7 @@ const SOURCE_DEFS = [
     },
   },
   {
-    id: 'icanhazip-v4', name: 'icanhazip', variant: 'IPv4', host: 'ipv4.icanhazip.com', badge: 'v4', color: '#005689', ink: '#ffffff',
+    id: 'icanhazip-v4', name: 'icanhazip', variant: 'IPv4', host: 'ipv4.icanhazip.com', badge: 'v4', color: '#1b4b91', ink: '#ffffff',
     run: async () => {
       const { data: text, latency } = await fetchWithTimeout('https://ipv4.icanhazip.com', { timeout: SOURCE_TIMEOUT, responseType: 'text' });
       const ip = String(text || '').trim();
@@ -509,7 +509,7 @@ const SOURCE_DEFS = [
     },
   },
   {
-    id: 'icanhazip-v6', name: 'icanhazip', variant: 'IPv6', host: 'ipv6.icanhazip.com', badge: 'v6', color: '#bb3b80', ink: '#ffffff',
+    id: 'icanhazip-v6', name: 'icanhazip', variant: 'IPv6', host: 'ipv6.icanhazip.com', badge: 'v6', color: '#3568b0', ink: '#ffffff',
     run: async () => {
       const { data: text, latency } = await fetchWithTimeout('https://ipv6.icanhazip.com', { timeout: SOURCE_TIMEOUT, responseType: 'text' });
       const ip = String(text || '').trim();
@@ -715,7 +715,7 @@ function appendCrossChecks(myRun) {
       variant: fam === 'v4' ? 'IPv4 校验' : 'IPv6 校验',
       host: 'api.iplocation.net · 校验',
       badge: 'IL',
-      color: '#7d0068',
+      color: '#2a5a9e',
       ink: '#ffffff',
       status: 'pending',
       data: null,

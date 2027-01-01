@@ -7,7 +7,7 @@
 - 线上地址：<https://eange1o.github.io/ipscope/>
 - 源码仓库：<https://github.com/EAnge1o/ipscope>
 - 技术栈：原生 HTML + CSS + JavaScript，**零依赖、零构建、零后端、零 Cookie、零统计脚本**
-- 界面：参考 [The Guardian Design System](https://design.theguardian.com/) 的编辑设计语言——衬线大标题、品牌蓝 `#052962`、高亮黄 `#FFE500`、五大板块色、细线分隔与 lozenge 按钮；**单一深色主题**，黄色高亮始终保留；自托管开源字体，不请求 Google Fonts；中文为主，响应式
+- 界面：参考 [The Guardian Design System](https://design.theguardian.com/) 的编辑设计语言——衬线大标题、深海军蓝底色、暗蓝高亮、蓝系板块色、细线分隔与 lozenge 按钮；**单一深色主题、统一深蓝色调**，不使用黄色；自托管开源字体，不请求 Google Fonts；中文为主，响应式
 
 ![IPScope 桌面端界面](screenshots/desktop-overview.jpg)
 
@@ -46,13 +46,13 @@
 
 | 维度 | 做法 |
 | --- | --- |
-| 色彩 | 深色底 `#121212`、容器 `#1B1B1B`、边框 `#3A3A3A`、正文 `#F6F6F6` / `#D4D4D4` / `#A3A3A3`；品牌蓝 `#052962` / 深蓝 `#041F4A` 用于顶条与页脚；高亮黄 `#FFE500` / `#FFBB50` 始终保持黄色（用于出口 IP、指纹 ID、主按钮与页脚栏目标题），不替换为深蓝；五大板块色采用亮色变体：News `#FF4E36`、Opinion `#FF7F0F`、Sport `#00B2FF`、Culture `#EACCA0`、Lifestyle `#FFABDB`，并配对应的深色 faded 背景 |
+| 色彩 | 统一深蓝色调：页面 `#0A111C`、容器 `#111A2B`、边框 `#24324A`、正文 `#EEF2F8` / `#C3CEDF` / `#8C9BB2`；暗蓝强调色 `#1B4B91`（悬停 `#2459A8`）与 `#2F66B3` 用于出口 IP、指纹 ID、主按钮、字标方点与页脚栏目标题；顶条 `#081426`、页脚 `#071120`；板块色统一为蓝系明度变体：`#6A9BE6` / `#4F82CC` / `#5B90DC` / `#7C9FD6` / `#4677C2`，并配深蓝 faded 背景；风险等级保留低饱和语义色（绿 / 琥珀 / 橙 / 红），数据源徽章统一为蓝系 |
 | 标题与正文 | 英文标题与数字使用开源的 **Fraunces** 可变衬线体（高对比、大字号光学尺寸，接近 Guardian Headline 的编辑气质）；中文标题使用 **Noto Serif SC** 子集（重命名为 `IPScope Serif SC`，粗宋体标题）；UI、数据与正文使用 **Inter** 可变无衬线体；IP、哈希、坐标等技术值使用等宽字体 |
 | 字体加载 | 三套字体全部放在 `assets/fonts/` 自托管（`fraunces-var.woff2` 约 121 KB、`inter-var.woff2` 约 48 KB、`ipscope-serif-sc-subset.woff2` 约 300 KB），`font-display: swap` 并预加载标题字体；**没有任何第三方字体请求**。中文子集只包含当前页面用到的字符，新增中文文案时若出现缺字会自动回退到系统的 Noto Serif SC / 宋体 |
-| 版式 | 最大宽度 1300px，12 栏 / 20px 间距的编辑网格；每个板块是 `#1B1B1B` 底、1px `#3A3A3A` 边框、顶部 4px 板块色粗线的 flat container，无圆角、无阴影、无渐变 |
-| 字体层级 | 报头 `IPScope` 大字标 + 黄色方点；主标题 `h1` 与各板块 `h2` 用衬线体并配黄色下划线/高亮；板块小标题（kicker）用带字距的粗体大写无衬线并着板块色；导语与正文用无衬线 |
-| 高亮与组件 | 出口 IP 放在 `#FFE500` 黄色高亮块上（`box-decoration-break: clone`，长 IPv6 换行时逐行高亮）；指纹 ID 使用整块黄色底；风险等级用大号衬线字 + 四格矩形 meter；标签为 2px 小圆角方形 tag（非胶囊）；分隔用 1px 细线与表头 2px 亮色线；按钮为 Guardian 风格 lozenge（全圆角胶囊）：主操作黄底黑字、次操作描边、指纹块内黑底黄字 |
-| 主题 | 仅保留单一深色主题：页面 `#121212`、容器 `#1B1B1B`，黄色高亮块保持黄色，品牌蓝用于顶条与页脚；没有浅色主题、主题切换按钮或 `localStorage` 写入 |
+| 版式 | 最大宽度 1300px，12 栏 / 20px 间距的编辑网格；每个板块是 `#111A2B` 底、1px `#24324A` 边框、顶部 4px 蓝系板块色粗线的 flat container，无圆角、无阴影、无渐变 |
+| 字体层级 | 报头 `IPScope` 大字标 + 暗蓝方点；主标题 `h1` 与各板块 `h2` 用衬线体；板块小标题（kicker）用带字距的粗体大写无衬线并着蓝系板块色；导语与正文用无衬线 |
+| 高亮与组件 | 出口 IP 放在 `#1B4B91` 暗蓝高亮块上（白色衬线字，`box-decoration-break: clone`，长 IPv6 换行时逐行高亮）；指纹 ID 使用整块 `#1B4B91` 底 + 白字；风险等级用大号衬线字 + 四格矩形 meter；标签为 2px 小圆角方形 tag（非胶囊）；分隔用 1px 细线与表头 2px 亮色线；按钮为 Guardian 风格 lozenge（全圆角胶囊）：主操作暗蓝底白字、次操作描边、指纹块内深海军蓝底白字 |
+| 主题 | 仅保留单一深色主题，整体统一为深蓝色调：页面 `#0A111C`、容器 `#111A2B`、暗蓝强调 `#1B4B91`、顶条 `#081426`、页脚 `#071120`；不再使用任何黄色，也没有浅色主题、主题切换按钮或 `localStorage` 写入 |
 | 响应式 | ≤1080px 出口主卡占满 12 栏、风险与双栈并排；≤900px 报头上下堆叠、DNS 单列；≤820px 数据源表格转为卡片、详情 2×2；≤700px 移动端布局（顶部蓝条、横向滚动导航、简报 2×2、单列侧卡）；375px 下无横向溢出 |
 
 字体许可：Fraunces、Inter、Noto Serif SC 均为 SIL Open Font License 1.1，许可全文见 [`assets/fonts/LICENSES.txt`](assets/fonts/LICENSES.txt)。
@@ -85,7 +85,7 @@ python -m http.server 8080
 
 当前线上站点：**<https://eange1o.github.io/ipscope/>**
 
-> 缓存提示：GitHub Pages 的 CDN 对静态资源返回 `Cache-Control: max-age=600`（约 10 分钟）。`index.html` 通过 `?v=7` 查询参数引用 `styles.css`、`app.js`；修改静态资源后请同步递增这个版本号，避免访客拿到旧文件。
+> 缓存提示：GitHub Pages 的 CDN 对静态资源返回 `Cache-Control: max-age=600`（约 10 分钟）。`index.html` 通过 `?v=8` 查询参数引用 `styles.css`、`app.js`；修改静态资源后请同步递增这个版本号，避免访客拿到旧文件。
 
 ## 数据源与频率限制
 
@@ -209,7 +209,7 @@ python -m http.server 8080
 | DNS / DoH（代理） | 3 / 3 可达；AliDNS 与 Cloudflare 未携带 ECS；Google 返回 `edns0-client-subnet 208.115.197.0/24`（与出口同子网）→ 正确标记「发现 ECS 子网转发」 |
 | WebRTC（代理） | 收集到 mDNS 隐藏候选 + 公网 `srflx` 候选 `223.166.205.195`、`2408:820c:...`，与出口 `208.115.197.171` 不一致 → 正确标记「发现不一致」并计为高风险信号 |
 | 版式（1280 / 1024 / 375） | 1280：12 栏网格，出口主卡 8 栏 + 风险 / 双栈 4 栏，IP 单行；1024：主卡占满 12 栏、风险与双栈并排、IP 单行、详情 4 列；375：顶部蓝条 44px 单行、报头 / 导航 / 简报 2×2、IP 30px 单行、详情 1 列，`scrollWidth === innerWidth === 375`，无横向溢出；≤820 数据源表转卡片、候选表隐藏端口 / 协议列 |
-| 配色与主题 | 仅深色主题：页面 `#121212`、容器 `#1B1B1B`、黄色高亮块（出口 IP、指纹 ID、重新检测按钮、页脚栏目标题）保持 `#FFE500` 黄色，品牌蓝用于顶条与页脚；无浅色模式、无主题切换按钮，加载后 `localStorage` 为空，不写入任何浏览器端存储 |
+| 配色与主题 | 仅深色主题，统一深蓝色调：页面 `#0A111C`、容器 `#111A2B`、出口 IP 高亮块 / 指纹 ID 块 / 重新检测按钮为暗蓝 `#1B4B91` + 白字，顶条 `#081426`、页脚 `#071120`；无黄色、无浅色模式、无主题切换按钮，加载后 `localStorage` 为空，不写入任何浏览器端存储 |
 | 浏览器指纹 | 正常生成指纹 ID、Canvas 哈希与 WebGL 渲染器；DPR 四舍五入显示（如 `1` / `1.25`）；内嵌浏览器 `screen.width = 0` 时回退为「未提供」；16 个字段完整铺满 3 列网格 |
 | 控制台 | 无 JavaScript 异常；仅出现预期内的资源加载失败（`ipapi.is`、`ipv6.icanhazip.com`） |
 
@@ -224,7 +224,7 @@ ipscope/
 ├── index.html                  # 页面骨架、报头 / 导航 / 各板块标题、CSP
 ├── styles.css                  # Guardian 风格深色设计系统、响应式布局
 ├── app.js                      # 数据源、共识算法、DNS / WebRTC / 指纹 / 风险与渲染
-├── favicon.svg                 # 品牌蓝 + 高亮黄的雷达图标
+├── favicon.svg                 # 深海军蓝底 + 蓝系雷达图标
 ├── assets/fonts/               # 自托管字体：Fraunces、Inter、Noto Serif SC 子集与许可
 ├── .nojekyll                   # 关闭 Jekyll 处理
 ├── .github/workflows/pages.yml # GitHub Pages 自动部署
