@@ -193,26 +193,29 @@ python -m http.server 8080
 - 这些服务可能记录请求日志、按 IP 限流；如果你在代理 / VPN 后访问，它们看到的是对应出口 IP。
 - 页面不保存任何检测结果；刷新即重新检测。
 
-## 线上验证记录（2027-01-01 UTC）
+## 线上验证记录（2027-01-01 UTC，Guardian 风格前端重做后）
 
-- 线上地址：<https://eange1o.github.io/ipscope/>（仓库 `EAnge1o/ipscope`，public；GitHub Pages Source = GitHub Actions；`pages.yml` 多次部署均成功）。
-- 验证方式：在 Claude 桌面端内置浏览器中实际打开线上页面（Chromium 156 内核，Windows；桌面 CSS 视口 1024 × 768，另模拟 375 × 812 移动端），等待全部检测完成，检查页面文本、DOM 计算样式、控制台与网络请求，并截图保存到 `screenshots/`。
-- **重要环境说明**：该内置浏览器本身经由代理出网，出口为新加坡数据中心 `208.115.197.171`（Limestone Networks，AS46475）；而本机直连网络（UDP STUN 与命令行 `curl`）位于上海联通（`223.166.205.195` / `2408:820c:...`）。因此这次验证恰好演示了 WebRTC 绕过代理泄露真实出口、触发「中等」风险信号。在普通家庭 / 公司直连网络下，WebRTC 候选通常与出口 IP 一致，风险等级会回到「低」或「偏低」。
+- 线上地址：<https://eange1o.github.io/ipscope/>（仓库 `EAnge1o/ipscope`，public；GitHub Pages Source = GitHub Actions，重做版部署成功）。
+- **验证环境 A（直连，Claude 内置浏览器）**：直接访问线上页面，出口为上海联通 `223.166.205.195` / `2408:820c:...`；在 1280 × 900、1024 × 768、375 × 812 三种视口下检查文本、计算样式、控制台与溢出。
+- **验证环境 B（代理，Playwright Chromium，用于截图）**：视口 1280 × 900 与 375 × 812，经代理出网，出口为新加坡数据中心 `208.115.197.171`（Limestone Networks，AS46475）；STUN 暴露的真实地址仍为上海联通，因此触发 WebRTC 不一致与「中等」风险。`screenshots/` 下 11 张截图均来自环境 B。两个环境结果不同，正好覆盖「正常直连」与「代理泄露」两种展示。
+- **字体**：`document.fonts` 显示 `Fraunces`、`Inter`、`IPScope Serif SC` 全部 `loaded`，均从同源 `assets/fonts/` 加载，无第三方字体请求。
 
 | 检测项 | 实测结果 |
 | --- | --- |
-| IP 数据源 | 6 / 8 成功：`ipwho.is`、`Cloudflare Trace`、`country.is`、`ipify`、`icanhazip IPv4`、`iplocation.net` 均返回 `208.115.197.171`；`ipapi.is` 在该浏览器环境连接被重置（`ERR_CONNECTION_CLOSED`，界面显示「网络 / CORS 受限」）；`icanhazip IPv6` 因测试环境无 IPv6 出口失败（显示「无 IPv6 出口」） |
-| 共识与归属 | IPv4 共识 6/6；国家 / 地区 新加坡（4 源一致）；2 个综合源相互印证；归属地「新加坡 · 中区」；AS46475；时区 `Asia/Singapore`（与系统时区 `Asia/Shanghai` 偏移相同、名称不同，界面已如实说明） |
-| DNS / DoH | 3 / 3 可达：AliDNS 出口 `140.207.190.233/234`、Cloudflare `172.70.204.38/11`、Google `172.217.32.154/...`；AliDNS 与 Cloudflare 未携带 ECS；Google 返回 `edns0-client-subnet 208.115.197.0/24`（与出口同子网）→ 正确标记「发现 ECS 子网转发」 |
-| WebRTC | 收集到 mDNS 隐藏主机候选 + 两个公网 `srflx` 候选 `223.166.205.195`、`2408:820c:...`，与出口 `208.115.197.171` 不一致 → 正确标记「发现不一致」并计为高风险信号 |
-| 风险信号 | 中等（WebRTC 不一致 + 数据中心网络 + ECS 子网转发；WARP off、多源归属一致、IPv4 / IPv6 单栈提示等均正常展示） |
-| 浏览器指纹 | 正常生成指纹 ID、Canvas 哈希与 WebGL 渲染器；内嵌浏览器 `screen.width = 0`，界面回退为「未提供（DPR 1 · 24 bit）」；主题切换后写入 `localStorage` 并即时生效 |
-| 移动端 | 375 × 812 下 `document.documentElement.scrollWidth === innerWidth === 375`，无横向溢出；导航折叠、统计 2×2、数据源表格转为卡片、候选表隐藏端口 / 协议列 |
-| 控制台 | 无 JavaScript 异常；仅出现上述两条预期内的资源加载失败（`ipapi.is`、`ipv6.icanhazip.com`） |
+| IP 数据源（直连） | 8 / 9 成功：`ipwho.is`、`Cloudflare Trace`、`country.is`、`ipify`、`icanhazip IPv4`、`icanhazip IPv6`、`iplocation.net` 的 IPv4 / IPv6 校验均成功；`ipapi.is` 超时（显示「超时」）；双栈出口 IPv4 `223.166.205.195`（共识 3/3）+ IPv6 `2408:820c:...`（共识 6/6） |
+| 归属与风险（直连） | 中国 · 上海；China Unicom Shanghai City Network；AS17621；`Asia/Shanghai`；风险「低」；WebRTC 公网候选与出口一致；DNS 仅 AliDNS 可达（1/3，Cloudflare / Google 超时），未携带 ECS |
+| IP 数据源（代理） | 6 / 8 成功：`ipwho.is`、`Cloudflare Trace`、`country.is`、`ipify`、`icanhazip IPv4`、`iplocation.net` 返回 `208.115.197.171`；`ipapi.is` 连接被重置（「网络 / CORS 受限」）；`icanhazip IPv6` 无 IPv6 出口（「无 IPv6 出口」） |
+| 归属与风险（代理） | IPv4 共识 6/6；新加坡 · 中区；AS46475；`Asia/Singapore`（与系统时区偏移相同、名称不同，界面已说明）；风险「中等」（WebRTC 不一致 + 数据中心网络 + ECS 子网转发） |
+| DNS / DoH（代理） | 3 / 3 可达；AliDNS 与 Cloudflare 未携带 ECS；Google 返回 `edns0-client-subnet 208.115.197.0/24`（与出口同子网）→ 正确标记「发现 ECS 子网转发」 |
+| WebRTC（代理） | 收集到 mDNS 隐藏候选 + 公网 `srflx` 候选 `223.166.205.195`、`2408:820c:...`，与出口 `208.115.197.171` 不一致 → 正确标记「发现不一致」并计为高风险信号 |
+| 版式（1280 / 1024 / 375） | 1280：12 栏网格，出口主卡 8 栏 + 风险 / 双栈 4 栏，IP 单行；1024：主卡占满 12 栏、风险与双栈并排、IP 单行、详情 4 列；375：顶部蓝条 44px 单行、报头 / 导航 / 简报 2×2、IP 30px 单行、详情 1 列，`scrollWidth === innerWidth === 375`，无横向溢出；≤820 数据源表转卡片、候选表隐藏端口 / 协议列 |
+| 深色主题 | 「夜版」深色下所有板块、表格、黄色高亮块与蓝色页脚正常；切换后写入 `localStorage["ipscope-theme"] = "dark"`，刷新后仍保持深色，再切回浅色正常 |
+| 浏览器指纹 | 正常生成指纹 ID、Canvas 哈希与 WebGL 渲染器；DPR 四舍五入显示（如 `1.25`）；内嵌浏览器 `screen.width = 0` 时回退为「未提供」；16 个字段完整铺满 3 列网格 |
+| 控制台 | 无 JavaScript 异常；仅出现预期内的资源加载失败（`ipapi.is`、`ipv6.icanhazip.com`） |
 
 截图文件：`screenshots/desktop-light.jpg`、`desktop-sources.jpg`、`desktop-dns.jpg`、`desktop-webrtc.jpg`、`desktop-fingerprint.jpg`、`desktop-dark.jpg`、`mobile-light.jpg`、`mobile-sources.jpg`、`mobile-dns.jpg`、`mobile-webrtc.jpg`、`mobile-fingerprint.jpg`。
 
-交互验证：点击「重新检测」后状态回到加载中并重新完成一轮检测（更新于时间变化）；真实点击「复制」按钮成功写入系统剪贴板（按钮短暂显示「已复制」）；切换深色主题后刷新页面仍保持深色（`localStorage["ipscope-theme"] = "dark"`），再切回浅色正常。
+交互验证（线上）：点击「重新检测」后按钮进入加载态并重新完成一轮检测（更新于时间变化）；用真实鼠标点击「复制 IP」按钮，标签短暂变为「已复制」并加上 `is-done` 状态，随后恢复；切换深色主题后刷新页面仍保持深色（`localStorage["ipscope-theme"] = "dark"`），再切回浅色正常。
 
 ## 项目结构
 

@@ -1036,7 +1036,7 @@ function collectFingerprint() {
     screen: {
       w: window.screen && window.screen.width ? window.screen.width : null,
       h: window.screen && window.screen.height ? window.screen.height : null,
-      dpr: window.devicePixelRatio || 1,
+      dpr: Math.round((window.devicePixelRatio || 1) * 100) / 100,
       colorDepth: window.screen ? window.screen.colorDepth : null,
     },
     viewport: { w: window.innerWidth, h: window.innerHeight },
