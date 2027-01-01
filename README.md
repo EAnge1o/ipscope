@@ -1,15 +1,15 @@
 # IPScope
 
-> 看清你的网络出口，不留广告，不做追踪。
+> 网络出口与隐私自检：无广告、无追踪、纯静态。
 
 **IPScope** 是一个干净、无广告、无追踪、纯静态的 IP 检测与隐私自检网站，可以看作 [ippure.com](https://ippure.com/) 的自建替代品：打开即显示出口 IP、地理位置、运营商 / ASN、时区，并附带多源交叉验证、DNS 加密解析检查、WebRTC 泄露检测、浏览器指纹和代理 / VPN 风险提示。
 
 - 线上地址：<https://eange1o.github.io/ipscope/>
 - 源码仓库：<https://github.com/EAnge1o/ipscope>
 - 技术栈：原生 HTML + CSS + JavaScript，**零依赖、零构建、零后端、零 Cookie、零统计脚本**
-- 界面：参考 [The Guardian Design System](https://design.theguardian.com/) 的编辑设计语言——衬线大标题、品牌蓝 `#052962`、高亮黄 `#FFE500`、五大板块色、细线分隔与 lozenge 按钮；自托管开源字体，不请求 Google Fonts；中文为主，响应式，浅色 / 深色主题（默认跟随系统，可手动切换并记忆在本机）
+- 界面：参考 [The Guardian Design System](https://design.theguardian.com/) 的编辑设计语言——衬线大标题、品牌蓝 `#052962`、高亮黄 `#FFE500`、五大板块色、细线分隔与 lozenge 按钮；**单一深色主题**，黄色高亮始终保留；自托管开源字体，不请求 Google Fonts；中文为主，响应式
 
-![IPScope 桌面端浅色主题](screenshots/desktop-light.jpg)
+![IPScope 桌面端界面](screenshots/desktop-overview.jpg)
 
 ## 功能
 
@@ -34,9 +34,9 @@
 | --- | --- |
 | ![WebRTC 与风险信号](screenshots/desktop-webrtc.jpg) | ![浏览器指纹](screenshots/desktop-fingerprint.jpg) |
 
-| 深色主题 | 移动端 |
+| 移动端 · 出口概览 | 移动端 · 多源交叉验证 |
 | --- | --- |
-| ![深色主题](screenshots/desktop-dark.jpg) | ![移动端](screenshots/mobile-light.jpg) |
+| ![移动端出口概览](screenshots/mobile-overview.jpg) | ![移动端多源交叉验证](screenshots/mobile-sources.jpg) |
 
 更多移动端截图见 [`screenshots/`](screenshots/)。
 
@@ -46,13 +46,13 @@
 
 | 维度 | 做法 |
 | --- | --- |
-| 色彩 | 品牌蓝 `#052962` / 深蓝 `#041F4A`、高亮黄 `#FFE500` / `#FFBB50`、中性色 `#121212 / #333333 / #707070 / #DCDCDC / #EDEDED / #F6F6F6 / #FFFFFF`，以及五大板块色：News `#C70000`、Opinion `#E05E00`、Sport `#0084C6`、Culture `#A1845C`、Lifestyle `#BB3B80`；每个板块配有深色、浅色与 faded 背景 |
+| 色彩 | 深色底 `#121212`、容器 `#1B1B1B`、边框 `#3A3A3A`、正文 `#F6F6F6` / `#D4D4D4` / `#A3A3A3`；品牌蓝 `#052962` / 深蓝 `#041F4A` 用于顶条与页脚；高亮黄 `#FFE500` / `#FFBB50` 始终保持黄色（用于出口 IP、指纹 ID、主按钮与页脚栏目标题），不替换为深蓝；五大板块色采用亮色变体：News `#FF4E36`、Opinion `#FF7F0F`、Sport `#00B2FF`、Culture `#EACCA0`、Lifestyle `#FFABDB`，并配对应的深色 faded 背景 |
 | 标题与正文 | 英文标题与数字使用开源的 **Fraunces** 可变衬线体（高对比、大字号光学尺寸，接近 Guardian Headline 的编辑气质）；中文标题使用 **Noto Serif SC** 子集（重命名为 `IPScope Serif SC`，粗宋体标题）；UI、数据与正文使用 **Inter** 可变无衬线体；IP、哈希、坐标等技术值使用等宽字体 |
 | 字体加载 | 三套字体全部放在 `assets/fonts/` 自托管（`fraunces-var.woff2` 约 121 KB、`inter-var.woff2` 约 48 KB、`ipscope-serif-sc-subset.woff2` 约 300 KB），`font-display: swap` 并预加载标题字体；**没有任何第三方字体请求**。中文子集只包含当前页面用到的字符，新增中文文案时若出现缺字会自动回退到系统的 Noto Serif SC / 宋体 |
-| 版式 | 最大宽度 1300px，12 栏 / 20px 间距的编辑网格；每个板块是白底、1px `#DCDCDC` 边框、顶部 4px 板块色粗线的 flat container，无圆角、无阴影、无渐变 |
+| 版式 | 最大宽度 1300px，12 栏 / 20px 间距的编辑网格；每个板块是 `#1B1B1B` 底、1px `#3A3A3A` 边框、顶部 4px 板块色粗线的 flat container，无圆角、无阴影、无渐变 |
 | 字体层级 | 报头 `IPScope` 大字标 + 黄色方点；主标题 `h1` 与各板块 `h2` 用衬线体并配黄色下划线/高亮；板块小标题（kicker）用带字距的粗体大写无衬线并着板块色；导语与正文用无衬线 |
-| 高亮与组件 | 出口 IP 放在 `#FFE500` 黄色高亮块上（`box-decoration-break: clone`，长 IPv6 换行时逐行高亮）；指纹 ID 使用整块黄色底；风险等级用大号衬线字 + 四格矩形 meter；标签为 2px 小圆角方形 tag（非胶囊）；分隔用 1px 细线与表头 2px 黑线；按钮为 Guardian 风格 lozenge（全圆角胶囊）：主操作黄底黑字、次操作描边、指纹块内黑底黄字；主题切换为圆形按钮 |
-| 主题 | 浅色为报纸白纸 `#FFFFFF` + 新闻纸灰 `#F6F6F6`；深色为「夜版」`#121212` / `#1B1B1B`，黄色高亮块与品牌蓝页脚保持不变，板块色切换为亮色变体以保证对比度 |
+| 高亮与组件 | 出口 IP 放在 `#FFE500` 黄色高亮块上（`box-decoration-break: clone`，长 IPv6 换行时逐行高亮）；指纹 ID 使用整块黄色底；风险等级用大号衬线字 + 四格矩形 meter；标签为 2px 小圆角方形 tag（非胶囊）；分隔用 1px 细线与表头 2px 亮色线；按钮为 Guardian 风格 lozenge（全圆角胶囊）：主操作黄底黑字、次操作描边、指纹块内黑底黄字 |
+| 主题 | 仅保留单一深色主题：页面 `#121212`、容器 `#1B1B1B`，黄色高亮块保持黄色，品牌蓝用于顶条与页脚；没有浅色主题、主题切换按钮或 `localStorage` 写入 |
 | 响应式 | ≤1080px 出口主卡占满 12 栏、风险与双栈并排；≤900px 报头上下堆叠、DNS 单列；≤820px 数据源表格转为卡片、详情 2×2；≤700px 移动端布局（顶部蓝条、横向滚动导航、简报 2×2、单列侧卡）；375px 下无横向溢出 |
 
 字体许可：Fraunces、Inter、Noto Serif SC 均为 SIL Open Font License 1.1，许可全文见 [`assets/fonts/LICENSES.txt`](assets/fonts/LICENSES.txt)。
@@ -85,7 +85,7 @@ python -m http.server 8080
 
 当前线上站点：**<https://eange1o.github.io/ipscope/>**
 
-> 缓存提示：GitHub Pages 的 CDN 对静态资源返回 `Cache-Control: max-age=600`（约 10 分钟）。`index.html` 通过 `?v=3` 查询参数引用 `theme.js`、`styles.css`、`app.js`；修改静态资源后请同步递增这个版本号，避免访客拿到旧文件。
+> 缓存提示：GitHub Pages 的 CDN 对静态资源返回 `Cache-Control: max-age=600`（约 10 分钟）。`index.html` 通过 `?v=7` 查询参数引用 `styles.css`、`app.js`；修改静态资源后请同步递增这个版本号，避免访客拿到旧文件。
 
 ## 数据源与频率限制
 
@@ -187,17 +187,17 @@ python -m http.server 8080
 ## 隐私声明
 
 - 没有后端、没有 Cookie、没有统计 / 广告 / 埋点脚本、没有外部字体与图片请求；Fraunces、Inter 与中文标题字体子集都由本站同源提供。
-- 唯一写入本机存储的是 `localStorage["ipscope-theme"]`（主题偏好），不会发送给任何人。
+- 本站不使用 Cookie、`localStorage` 或其他浏览器端存储，不保存任何检测结果；页面刷新即重新检测。
 - 所有 `fetch` 都使用 `credentials: 'omit'`、`referrerPolicy: 'no-referrer'`、`cache: 'no-store'`，不向第三方 API 发送 Cookie 或来源页面。
 - 你的 IP 与浏览器请求头（如 User-Agent）对下列第三方服务可见，并受其隐私政策约束：`ipwho.is`、`api.ipapi.is`、`api.country.is`、`www.cloudflare.com`、`api64.ipify.org`、`ipv4.icanhazip.com`、`ipv6.icanhazip.com`、`api.iplocation.net`、`dns.alidns.com`、`cloudflare-dns.com`、`dns.google`，以及 STUN 服务器 `stun.cloudflare.com`、`stun.l.google.com`、`stun1.l.google.com`。
 - 这些服务可能记录请求日志、按 IP 限流；如果你在代理 / VPN 后访问，它们看到的是对应出口 IP。
 - 页面不保存任何检测结果；刷新即重新检测。
 
-## 线上验证记录（2027-01-01 UTC，Guardian 风格前端重做后）
+## 线上验证记录（2027-01-01 UTC，Guardian 风格重做 + 深色单主题版）
 
-- 线上地址：<https://eange1o.github.io/ipscope/>（仓库 `EAnge1o/ipscope`，public；GitHub Pages Source = GitHub Actions，重做版部署成功）。
+- 线上地址：<https://eange1o.github.io/ipscope/>（仓库 `EAnge1o/ipscope`，public；GitHub Pages Source = GitHub Actions，部署成功）。
 - **验证环境 A（直连，Claude 内置浏览器）**：直接访问线上页面，出口为上海联通 `223.166.205.195` / `2408:820c:...`；在 1280 × 900、1024 × 768、375 × 812 三种视口下检查文本、计算样式、控制台与溢出。
-- **验证环境 B（代理，Playwright Chromium，用于截图）**：视口 1280 × 900 与 375 × 812，经代理出网，出口为新加坡数据中心 `208.115.197.171`（Limestone Networks，AS46475）；STUN 暴露的真实地址仍为上海联通，因此触发 WebRTC 不一致与「中等」风险。`screenshots/` 下 11 张截图均来自环境 B。两个环境结果不同，正好覆盖「正常直连」与「代理泄露」两种展示。
+- **验证环境 B（代理，Playwright Chromium，用于截图）**：视口 1280 × 900 与 375 × 812，经代理出网，出口为新加坡数据中心 `208.115.197.171`（Limestone Networks，AS46475）；STUN 暴露的真实地址仍为上海联通，因此触发 WebRTC 不一致与「中等」风险。`screenshots/` 下 10 张截图均来自环境 B。两个环境结果不同，正好覆盖「正常直连」与「代理泄露」两种展示。
 - **字体**：`document.fonts` 显示 `Fraunces`、`Inter`、`IPScope Serif SC` 全部 `loaded`，均从同源 `assets/fonts/` 加载，无第三方字体请求。
 
 | 检测项 | 实测结果 |
@@ -209,27 +209,26 @@ python -m http.server 8080
 | DNS / DoH（代理） | 3 / 3 可达；AliDNS 与 Cloudflare 未携带 ECS；Google 返回 `edns0-client-subnet 208.115.197.0/24`（与出口同子网）→ 正确标记「发现 ECS 子网转发」 |
 | WebRTC（代理） | 收集到 mDNS 隐藏候选 + 公网 `srflx` 候选 `223.166.205.195`、`2408:820c:...`，与出口 `208.115.197.171` 不一致 → 正确标记「发现不一致」并计为高风险信号 |
 | 版式（1280 / 1024 / 375） | 1280：12 栏网格，出口主卡 8 栏 + 风险 / 双栈 4 栏，IP 单行；1024：主卡占满 12 栏、风险与双栈并排、IP 单行、详情 4 列；375：顶部蓝条 44px 单行、报头 / 导航 / 简报 2×2、IP 30px 单行、详情 1 列，`scrollWidth === innerWidth === 375`，无横向溢出；≤820 数据源表转卡片、候选表隐藏端口 / 协议列 |
-| 深色主题 | 「夜版」深色下所有板块、表格、黄色高亮块与蓝色页脚正常；切换后写入 `localStorage["ipscope-theme"] = "dark"`，刷新后仍保持深色，再切回浅色正常 |
-| 浏览器指纹 | 正常生成指纹 ID、Canvas 哈希与 WebGL 渲染器；DPR 四舍五入显示（如 `1.25`）；内嵌浏览器 `screen.width = 0` 时回退为「未提供」；16 个字段完整铺满 3 列网格 |
+| 配色与主题 | 仅深色主题：页面 `#121212`、容器 `#1B1B1B`、黄色高亮块（出口 IP、指纹 ID、重新检测按钮、页脚栏目标题）保持 `#FFE500` 黄色，品牌蓝用于顶条与页脚；无浅色模式、无主题切换按钮，加载后 `localStorage` 为空，不写入任何浏览器端存储 |
+| 浏览器指纹 | 正常生成指纹 ID、Canvas 哈希与 WebGL 渲染器；DPR 四舍五入显示（如 `1` / `1.25`）；内嵌浏览器 `screen.width = 0` 时回退为「未提供」；16 个字段完整铺满 3 列网格 |
 | 控制台 | 无 JavaScript 异常；仅出现预期内的资源加载失败（`ipapi.is`、`ipv6.icanhazip.com`） |
 
-截图文件：`screenshots/desktop-light.jpg`、`desktop-sources.jpg`、`desktop-dns.jpg`、`desktop-webrtc.jpg`、`desktop-fingerprint.jpg`、`desktop-dark.jpg`、`mobile-light.jpg`、`mobile-sources.jpg`、`mobile-dns.jpg`、`mobile-webrtc.jpg`、`mobile-fingerprint.jpg`。
+截图文件（均为深色主题）：`screenshots/desktop-overview.jpg`、`desktop-sources.jpg`、`desktop-dns.jpg`、`desktop-webrtc.jpg`、`desktop-fingerprint.jpg`、`mobile-overview.jpg`、`mobile-sources.jpg`、`mobile-dns.jpg`、`mobile-webrtc.jpg`、`mobile-fingerprint.jpg`。
 
-交互验证（线上）：点击「重新检测」后按钮进入加载态并重新完成一轮检测（更新于时间变化）；用真实鼠标点击「复制 IP」按钮，标签短暂变为「已复制」并加上 `is-done` 状态，随后恢复；切换深色主题后刷新页面仍保持深色（`localStorage["ipscope-theme"] = "dark"`），再切回浅色正常。
+交互验证（线上）：点击「重新检测」后按钮进入加载态并重新完成一轮检测（更新于时间变化）；用真实鼠标点击「复制 IP」按钮，标签短暂变为「已复制」并加上 `is-done` 状态，随后恢复；页面加载与交互后 `localStorage.length === 0`，无主题切换入口。
 
 ## 项目结构
 
 ```text
 ipscope/
 ├── index.html                  # 页面骨架、报头 / 导航 / 各板块标题、CSP
-├── styles.css                  # Guardian 风格设计系统、深浅主题、响应式布局
+├── styles.css                  # Guardian 风格深色设计系统、响应式布局
 ├── app.js                      # 数据源、共识算法、DNS / WebRTC / 指纹 / 风险与渲染
-├── theme.js                    # 首屏前同步应用主题，避免闪烁
 ├── favicon.svg                 # 品牌蓝 + 高亮黄的雷达图标
 ├── assets/fonts/               # 自托管字体：Fraunces、Inter、Noto Serif SC 子集与许可
 ├── .nojekyll                   # 关闭 Jekyll 处理
 ├── .github/workflows/pages.yml # GitHub Pages 自动部署
-├── screenshots/                # 线上实测截图（桌面 / 移动 / 深浅主题）
+├── screenshots/                # 线上实测截图（桌面 / 移动，深色主题）
 ├── LICENSE                     # MIT
 └── README.md
 ```

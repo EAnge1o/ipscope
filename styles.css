@@ -31,73 +31,16 @@
 }
 
 :root {
-  /* Brand & pillar palette (Guardian design system) */
+  color-scheme: dark;
+
+  /* Brand & pillar palette — night edition, yellow stays yellow */
   --brand-blue: #052962;
   --brand-dark: #041f4a;
   --brand-pastel: #506991;
   --yellow: #ffe500;
   --yellow-dark: #ffbb50;
 
-  --news: #c70000;
-  --news-dark: #ab0613;
-  --news-faded: #fff4f2;
-
-  --opinion: #e05e00;
-  --opinion-dark: #bd5318;
-  --opinion-faded: #fef9f5;
-
-  --sport: #0084c6;
-  --sport-dark: #005689;
-  --sport-faded: #f1f8fc;
-
-  --culture: #a1845c;
-  --culture-dark: #6b5840;
-  --culture-faded: #fbf6ef;
-
-  --lifestyle: #bb3b80;
-  --lifestyle-dark: #7d0068;
-  --lifestyle-faded: #feeef7;
-
-  --green: #3db540;
-  --green-dark: #236925;
-  --green-faded: #eef7ee;
-
   /* Neutrals */
-  --ink: #121212;
-  --ink-2: #333333;
-  --muted: #707070;
-  --faint: #999999;
-  --line: #dcdcdc;
-  --line-soft: #ededed;
-  --paper: #ffffff;
-  --page: #f6f6f6;
-  --code-bg: #ededed;
-
-  /* Risk scale */
-  --risk-low: #236925;
-  --risk-guarded: #8a5a00;
-  --risk-medium: #e05e00;
-  --risk-high: #c70000;
-  --risk-unknown: #707070;
-  --risk-low-faded: #eef7ee;
-  --risk-guarded-faded: #fff6e3;
-  --risk-medium-faded: #fef9f5;
-  --risk-high-faded: #fff4f2;
-  --risk-unknown-faded: #f6f6f6;
-
-  --on-blue: #ffffff;
-  --on-blue-muted: #c7d2e6;
-  --topbar-bg: #052962;
-  --footer-bg: #052962;
-
-  --font-display: "Fraunces", "IPScope Serif SC", "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", "SimSun", Georgia, serif;
-  --font-sans: "Inter", "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", "SFMono-Regular", Consolas, "Liberation Mono", monospace;
-
-  color-scheme: light;
-}
-
-[data-theme="dark"] {
   --ink: #f6f6f6;
   --ink-2: #d4d4d4;
   --muted: #a3a3a3;
@@ -108,6 +51,7 @@
   --page: #121212;
   --code-bg: #262626;
 
+  /* Pillar colours (bright variants for dark surfaces) */
   --news: #ff4e36;
   --news-dark: #ff7a68;
   --news-faded: #2c1815;
@@ -132,6 +76,7 @@
   --green-dark: #8fe491;
   --green-faded: #152518;
 
+  /* Risk scale */
   --risk-low: #6fdd72;
   --risk-guarded: #ffbb50;
   --risk-medium: #ff7f0f;
@@ -143,8 +88,14 @@
   --risk-high-faded: #2c1815;
   --risk-unknown-faded: #222222;
 
+  --on-blue: #ffffff;
+  --on-blue-muted: #c7d2e6;
+  --topbar-bg: #052962;
   --footer-bg: #041f4a;
-  color-scheme: dark;
+
+  --font-display: "Fraunces", "IPScope Serif SC", "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", "SimSun", Georgia, serif;
+  --font-sans: "Inter", "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", "SFMono-Regular", Consolas, "Liberation Mono", monospace;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -233,27 +184,6 @@ button { -webkit-tap-highlight-color: transparent; }
 .btn-dark:hover { background: #ffffff; border-color: #121212; color: #121212; }
 
 .btn.is-done { background: var(--green-faded); border-color: var(--green-dark); color: var(--green-dark); }
-
-.btn-circle {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 38px;
-  height: 38px;
-  padding: 0;
-  border-radius: 50%;
-  border: 1px solid var(--line);
-  background: transparent;
-  color: var(--ink);
-  cursor: pointer;
-  transition: background .15s, color .15s, border-color .15s;
-}
-.btn-circle:hover { background: var(--ink); color: var(--paper); border-color: var(--ink); }
-.btn-circle .ico { width: 17px; height: 17px; }
-
-.btn-circle-invert { border-color: rgba(255, 255, 255, .5); color: #ffffff; width: 34px; height: 34px; }
-.btn-circle-invert:hover { background: #ffffff; color: var(--brand-blue); border-color: #ffffff; }
-.btn-circle-invert .ico { width: 16px; height: 16px; }
 
 #rerun.is-loading .ico-refresh { animation: spin 1s linear infinite; }
 @keyframes spin { to { transform: rotate(360deg); } }
@@ -1179,14 +1109,12 @@ button { -webkit-tap-highlight-color: transparent; }
   margin-top: 16px;
   padding: 12px 14px;
   background: var(--page);
-  border-left: 4px solid var(--brand-blue);
+  border-left: 4px solid var(--sport);
   font-size: 12.5px;
   line-height: 1.65;
   color: var(--ink-2);
 }
-[data-theme="dark"] .note { border-left-color: var(--sport); }
-.note .note-ico { flex: none; color: var(--brand-blue); margin-top: 1px; }
-[data-theme="dark"] .note .note-ico { color: var(--sport); }
+.note .note-ico { flex: none; color: var(--sport); margin-top: 1px; }
 .note strong { color: var(--ink); font-weight: 750; }
 .note p { margin: 3px 0 0; }
 

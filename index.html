@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN" data-theme="light">
+<html lang="zh-CN">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -7,14 +7,13 @@
   <meta name="description" content="IPScope：干净、无广告、无追踪的 IP 检测工具。查看出口 IP、地理位置、运营商 / ASN、时区，并检测 DNS、WebRTC、浏览器指纹与代理 / VPN 风险信号。">
   <meta name="theme-color" content="#052962">
   <meta name="referrer" content="no-referrer">
-  <meta name="color-scheme" content="light dark">
+  <meta name="color-scheme" content="dark">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://ipwho.is https://api.ipapi.is https://api.country.is https://www.cloudflare.com https://api64.ipify.org https://ipv4.icanhazip.com https://ipv6.icanhazip.com https://api.iplocation.net https://dns.alidns.com https://cloudflare-dns.com https://dns.google; base-uri 'none'; form-action 'none'">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/fraunces-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/ipscope-serif-sc-subset.woff2" as="font" type="font/woff2" crossorigin>
-  <script src="theme.js?v=6"></script>
-  <link rel="stylesheet" href="styles.css?v=6">
-  <script src="app.js?v=6" defer></script>
+  <link rel="stylesheet" href="styles.css?v=7">
+  <script src="app.js?v=7" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">跳到主要内容</a>
@@ -23,14 +22,13 @@
     <div class="topbar">
       <div class="topbar-inner">
         <div class="topbar-note">
-          <span class="topbar-strong">网络出口体检</span>
-          <span>纯前端运行</span>
-          <span class="topbar-hide-xs">数据不落库</span>
+          <span class="topbar-strong">网络出口与隐私自检</span>
+          <span>浏览器本地运行</span>
+          <span class="topbar-hide-xs">检测数据不上传</span>
           <span class="topbar-hide-sm">无广告 · 无追踪</span>
         </div>
         <div class="topbar-actions">
           <span class="topbar-date" id="today-date">2027年1月1日</span>
-          <button class="btn-circle btn-circle-invert" id="theme-toggle" type="button" aria-label="切换深色 / 浅色主题" title="切换深色 / 浅色主题"></button>
           <button class="btn btn-yellow" id="rerun" type="button" title="重新运行全部检测">
             <svg class="ico ico-refresh" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.5-4.5L4 8"/><path d="M4 4v4h4"/><path d="M4 13a8 8 0 0 0 14.5 4.5L20 16"/><path d="M20 20v-4h-4"/></svg>
             <span>重新检测</span>
@@ -43,11 +41,11 @@
       <div class="masthead-inner">
         <div class="masthead-brand">
           <a class="wordmark" href="#top" aria-label="IPScope 首页">IPScope<span class="wordmark-dot" aria-hidden="true"></span></a>
-          <p class="masthead-kicker">Network Self-Check · 网络自检特刊</p>
+          <p class="masthead-kicker">Network Diagnostics &amp; Privacy Check · 网络诊断与隐私自检</p>
         </div>
         <div class="masthead-lead">
-          <h1>看清你的网络出口，<br>不留广告，不做追踪。</h1>
-          <p class="lede">出口 IP、地理位置、运营商、DNS 与 WebRTC 泄露、浏览器指纹——多源交叉验证，一页读完。</p>
+          <h1>网络出口与隐私自检</h1>
+          <p class="lede">查看出口 IP、地理位置、运营商与 ASN、时区，并检测 DNS、WebRTC、浏览器指纹与代理 / VPN 风险信号。所有检测均在浏览器本地完成。</p>
         </div>
       </div>
     </div>
@@ -88,7 +86,7 @@
         <header class="section-head">
           <div class="section-head-main">
             <p class="kicker">02 / 多源交叉验证</p>
-            <h2>不止一个数据源。</h2>
+            <h2>同一出口，多源核对。</h2>
             <p class="standfirst">并行请求多个公共 IP API，比对出口 IP、归属地与延迟；单个数据源失败不会影响其余结果。</p>
           </div>
           <div class="section-aside"><span class="tag tag-neutral" id="sources-count">检测中</span></div>
@@ -105,7 +103,7 @@
         <header class="section-head">
           <div class="section-head-main">
             <p class="kicker">03 / DNS 加密解析与泄露面</p>
-            <h2>你的 DNS，走了哪条路？</h2>
+            <h2>加密 DNS 可达性与 ECS 检测</h2>
             <p class="standfirst">通过公共 DoH 解析特殊域名，观察解析器出口 IP 与 EDNS Client Subnet（ECS）是否转发你的子网。</p>
           </div>
           <div class="section-aside"><span class="tag tag-neutral">DoH · 近似检测</span></div>
@@ -120,7 +118,7 @@
           <header class="section-head">
             <div class="section-head-main">
               <p class="kicker">04 / WebRTC 泄露检测</p>
-              <h2>浏览器有没有说漏嘴？</h2>
+              <h2>WebRTC 候选地址与出口比对</h2>
               <p class="standfirst">通过 STUN 收集 ICE 候选地址，检查浏览器是否暴露了与出口 IP 不一致的公网地址。</p>
             </div>
             <div class="section-aside"><span class="tag tag-neutral" id="webrtc-state">检测中</span></div>
@@ -132,8 +130,8 @@
           <header class="section-head">
             <div class="section-head-main">
               <p class="kicker">05 / 代理 / VPN 风险信号</p>
-              <h2>是代理，还是误报？</h2>
-              <p class="standfirst">不靠单一“黑名单”，把网络类型、时区、WARP、WebRTC、DNS 与双栈信息拼在一起看。</p>
+              <h2>代理 / VPN 风险信号评估</h2>
+              <p class="standfirst">不依赖单一“黑名单”，综合网络类型、时区、WARP、WebRTC、DNS 与双栈信息进行启发式判断。</p>
             </div>
           </header>
           <div class="section-body" id="risk-body" aria-live="polite"></div>
@@ -146,7 +144,7 @@
         <header class="section-head">
           <div class="section-head-main">
             <p class="kicker">06 / 浏览器指纹</p>
-            <h2>你在网上有多好认？</h2>
+            <h2>浏览器可识别特征概览</h2>
             <p class="standfirst">UA、时区、屏幕、硬件与图形渲染特征——全部在本地计算，不会发送到任何服务器。</p>
           </div>
           <div class="section-aside"><span class="tag tag-ok">仅本地计算</span></div>
@@ -161,7 +159,7 @@
       <div class="footer-top">
         <div class="footer-brand">
           <div class="footer-wordmark">IPScope<span class="wordmark-dot" aria-hidden="true"></span></div>
-          <p>一张干净的网络出口体检单。没有广告，没有统计脚本，没有后端。</p>
+          <p>干净、无广告、无追踪的 IP 检测与隐私自检工具。没有统计脚本，没有后端。</p>
         </div>
         <div class="footer-cols">
           <div>
@@ -181,7 +179,7 @@
         </div>
       </div>
       <div class="footer-note">
-        <p><strong>隐私说明：</strong>本站没有后端、没有 Cookie、没有统计脚本和广告。所有检测在你的浏览器内完成，仅直接请求下列第三方公共 API；你的 IP 与浏览器请求头对这些服务可见，并受其隐私政策与频率限制约束。主题偏好只保存在本机 <code>localStorage</code>，不会发送给任何人。</p>
+        <p><strong>隐私说明：</strong>本站没有后端、没有 Cookie、没有统计脚本和广告，也不使用 localStorage。所有检测在你的浏览器内完成，仅直接请求下列第三方公共 API；你的 IP 与浏览器请求头对这些服务可见，并受其隐私政策与频率限制约束。</p>
         <p class="api-list">数据源：ipwho.is · ipapi.is · api.country.is · Cloudflare Trace · ipify · icanhazip · iplocation.net · AliDNS DoH · Cloudflare DoH · Google DoH · STUN</p>
       </div>
       <div class="footer-bottom">

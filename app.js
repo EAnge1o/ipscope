@@ -8,7 +8,6 @@
 const SOURCE_TIMEOUT = 8000;
 const DNS_TIMEOUT = 7000;
 const WEBRTC_TIMEOUT = 4200;
-const THEME_KEY = 'ipscope-theme';
 
 /* ------------------------------------------------------------
  * 1. 基础工具
@@ -30,8 +29,6 @@ const ICON_PATHS = {
   info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="7.8" r=".7" fill="currentColor" stroke="none"/>',
   help: '<circle cx="12" cy="12" r="9"/><path d="M9.5 9.2a2.6 2.6 0 1 1 4 2.2c-.9.6-1.5 1.1-1.5 2.1"/><circle cx="12" cy="16.8" r=".7" fill="currentColor" stroke="none"/>',
   refresh: '<path d="M20 11a8 8 0 0 0-14.5-4.5L4 8"/><path d="M4 4v4h4"/><path d="M4 13a8 8 0 0 0 14.5 4.5L20 16"/><path d="M20 20v-4h-4"/>',
-  sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/>',
-  moon: '<path d="M20 14.2A8.2 8.2 0 0 1 9.8 4 8.2 8.2 0 1 0 20 14.2Z"/>',
   arrow: '<path d="M5 12h14M13 6l6 6-6 6"/>',
   report: '<path d="M8 4h8l4 4v12H8z"/><path d="M16 4v4h4"/><path d="M11 12h6M11 16h6"/>',
   clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/>',
@@ -1127,7 +1124,7 @@ function computeRisk() {
   if (sysTz && ipTz) {
     const rel = tzRelation(ipTz, sysTz);
     if (rel === 'same') add('tz', 'ok', '时区一致', `系统时区 ${sysTz} 与 IP 归属地时区 ${ipTz} 完全一致。`);
-    else if (rel === 'offset') add('tz', 'ok', '时区偏移一致（名称不同）', `系统时区 ${sysTz} 与 IP 时区 ${ipTz} 名称不同，但当前 UTC 偏移相同（${tzOffsetLabel(sysTz)}）。同偏移地区很常见；若你并未在两地之间，也可留意是否为代理节点。`);
+    else if (rel === 'offset') add('tz', 'ok', '时区偏移一致（名称不同）', `系统时区 ${sysTz} 与 IP 时区 ${ipTz} 名称不同，但当前 UTC 偏移相同（${tzOffsetLabel(sysTz)}）。这常见于使用相同偏移量的地区；若设备并未跨地区使用，可进一步核对网络环境。`);
     else add('tz', 'warn', '时区不一致', `系统时区为 ${sysTz}（${tzOffsetLabel(sysTz)}），IP 归属地时区为 ${ipTz}（${tzOffsetLabel(ipTz)}）。可能是代理 / VPN、跨境出行或系统时区设置不同。`);
   } else {
     add('tz', 'unknown', '时区无法比较', '缺少系统时区或 IP 时区字段。');
@@ -1220,9 +1217,9 @@ function computeRisk() {
 
   const meta = {
     low: { label: '低', summary: '未发现明显的代理 / VPN 迹象' },
-    guarded: { label: '偏低', summary: '有 1 项信号值得留意，整体仍属正常范围' },
-    medium: { label: '中等', summary: '存在多项值得核实的信号' },
-    high: { label: '较高', summary: '检测到较多代理 / VPN 相关特征' },
+    guarded: { label: '偏低', summary: '有 1 项信号需要留意，整体处于正常范围' },
+    medium: { label: '中等', summary: '存在多项需要进一步核实的信号' },
+    high: { label: '较高', summary: '检测到较多与代理 / VPN 相关的特征' },
   }[level];
   return { level, label: meta.label, score, signals, summary: meta.summary };
 }
@@ -1303,7 +1300,7 @@ function renderIpCard() {
     if (state.phase === 'done') {
       root.innerHTML = `<div class="lead-inner">
         <div class="lead-top"><div class="kicker-row"><span class="kicker">出口 IP</span><span class="tag tag-warn">未获取到数据</span></div><div class="lead-actions"><button class="btn btn-outline btn-sm" type="button" data-copy-report>${icon('report')}<span>复制摘要</span></button></div></div>
-        <div class="ip-empty"><div class="ip-empty-title">暂时无法确定出口 IP</div><p class="ip-empty-text">所有 IP 数据源均未成功返回。可能是当前网络限制了这些公共 API、广告拦截插件拦截了请求，或服务暂时不可用。DNS、WebRTC 与浏览器指纹检测不依赖这些数据源，仍可查看；稍后点击右上角「重新检测」重试。</p></div>
+        <div class="ip-empty"><div class="ip-empty-title">暂时无法确定出口 IP</div><p class="ip-empty-text">所有 IP 数据源均未成功返回。可能是当前网络限制了这些公共 API、内容拦截扩展拦截了请求，或服务暂时不可用。DNS、WebRTC 与浏览器指纹检测不依赖这些数据源，仍可查看；稍后点击右上角「重新检测」重试。</p></div>
       </div>`;
     } else {
       root.innerHTML = `<div class="lead-inner">
@@ -1431,7 +1428,7 @@ function sourceAgreementHtml() {
   const c = state.consensus;
   if (!c || !c.primaryFamily) {
     if (state.phase === 'done') {
-      return `<div class="consensus high"><span class="consensus-ico high">${icon('x')}</span><div class="consensus-main"><div class="consensus-title">所有 IP 数据源均未成功返回</div><p class="consensus-sub">可能是当前网络限制了这些公共 API、广告拦截插件拦截了请求，或服务暂时不可用。DNS、WebRTC 与浏览器指纹检测不依赖这些 IP 数据源，仍可正常查看。</p></div></div>`;
+      return `<div class="consensus high"><span class="consensus-ico high">${icon('x')}</span><div class="consensus-main"><div class="consensus-title">所有 IP 数据源均未成功返回</div><p class="consensus-sub">可能是当前网络限制了这些公共 API、内容拦截扩展拦截了请求，或服务暂时不可用。DNS、WebRTC 与浏览器指纹检测不依赖这些 IP 数据源，仍可正常查看。</p></div></div>`;
     }
     return `<div class="consensus neutral"><span class="consensus-ico neutral"><span class="spinner"></span></span><div class="consensus-main"><div class="consensus-title">正在并行请求多个数据源…</div><p class="consensus-sub">结果会随着每个数据源返回实时更新，单个源超时不会阻塞其他源。</p></div></div>`;
   }
@@ -1597,7 +1594,7 @@ function renderDns() {
     </div>`;
   }).join('');
 
-  const note = `<div class="note"><span class="note-ico">${icon('info')}</span><div><strong>这是 DNS 泄露检测吗？</strong><p>纯静态页面无法观察你的系统解析器实际走了哪条 DNS。这里检测的是：公共加密 DNS（DoH）是否可达、解析器出口 IP，以及解析器是否向权威 DNS 转发你的子网（ECS）。真正的 DNS 泄露测试需要权威 DNS 服务器记录随机子域查询的来源——那需要一个后端；本站坚持零后端，所以只做能力边界内的诚实检查。</p></div></div>`;
+  const note = `<div class="note"><span class="note-ico">${icon('info')}</span><div><strong>检测边界：这不是完整的 DNS 泄露测试</strong><p>纯静态页面无法观察系统解析器实际使用的 DNS 路径。这里检测的是：公共加密 DNS（DoH）是否可达、解析器出口 IP，以及解析器是否向权威 DNS 转发客户端子网（ECS）。完整的 DNS 泄露测试需要权威 DNS 服务器记录随机子域查询的来源，这需要后端支持；本站不设后端，因此只提供上述近似检测。</p></div></div>`;
   root.innerHTML = head + `<div class="dns-grid">${tiles}</div>` + note;
 }
 
@@ -1660,9 +1657,9 @@ function renderWebRtc() {
       html = banner('ok', 'shield', '仅返回本地 / 私有地址', 'ICE 候选中没有公网地址，不会泄露你的公网 IP。') + candTable();
     } else {
       pill = '未返回候选';
-      html = banner('', 'help', '未收集到候选地址', '可能被浏览器隐私设置、扩展或防火墙阻止。这通常不是坏事，但无法据此判断是否泄露。');
+      html = banner('', 'help', '未收集到候选地址', '可能被浏览器隐私设置、扩展或防火墙阻止，因此无法据此判断是否存在泄露。');
     }
-    html += `<div class="note"><span class="note-ico">${icon('info')}</span><div><strong>为什么 WebRTC 会泄露 IP？</strong><p>WebRTC 直连 STUN 服务器时可能绕过代理，暴露真实公网 IP。现代浏览器通常用 mDNS 隐藏本地主机地址；如果这里出现与出口 IP 不同的公网地址，请检查浏览器的 WebRTC 隐私设置或代理的 UDP 处理策略。</p></div></div>`;
+    html += `<div class="note"><span class="note-ico">${icon('info')}</span><div><strong>说明：WebRTC 为何可能暴露公网 IP</strong><p>WebRTC 直连 STUN 服务器时可能绕过代理，暴露真实公网 IP。现代浏览器通常使用 mDNS 隐藏本地主机地址；如果此处出现与出口 IP 不同的公网地址，请检查浏览器的 WebRTC 隐私设置或代理的 UDP 处理策略。</p></div></div>`;
   }
 
   if (stateEl) stateEl.textContent = pill;
@@ -1684,7 +1681,7 @@ function renderRiskDetail(risk) {
       <div class="meter" role="img" aria-label="风险等级：${escapeHtml(risk.label)}">${segs}</div>
     </div></div>
     <ul class="signal-list">${signalsHtml}</ul>
-    <div class="note"><span class="note-ico">${icon('info')}</span><div><strong>这只是启发式判断，不是断言。</strong><p>企业网络、云桌面、跨境出行、隐私浏览器、mDNS 行为或 GeoIP 误差都可能触发提示。信号“通过”也不代表绝对没有代理；请结合实际情况判断。</p></div></div>`;
+    <div class="note"><span class="note-ico">${icon('info')}</span><div><strong>以上为启发式判断，并非确定性结论。</strong><p>企业网络、云桌面、跨境出行、隐私浏览器、mDNS 行为或 GeoIP 误差都可能触发提示。信号“通过”不代表绝对没有使用代理，请结合实际网络环境判断。</p></div></div>`;
 }
 
 function renderFingerprint() {
@@ -1743,7 +1740,7 @@ function updateRerunButton() {
 }
 
 /* ------------------------------------------------------------
- * 12. 报告、复制与主题
+ * 12. 报告与复制
  * ------------------------------------------------------------ */
 
 function buildReport() {
@@ -1840,27 +1837,6 @@ async function onDocumentClick(event) {
   }
 }
 
-function initTheme() {
-  const btn = $('#theme-toggle');
-  if (!btn) return;
-  const apply = (theme, persist) => {
-    document.documentElement.dataset.theme = theme;
-    if (persist) {
-      try { localStorage.setItem(THEME_KEY, theme); } catch { /* ignore */ }
-    }
-    btn.innerHTML = icon(theme === 'dark' ? 'sun' : 'moon');
-    const label = theme === 'dark' ? '切换到浅色主题' : '切换到深色主题';
-    btn.setAttribute('aria-label', label);
-    btn.title = label;
-    const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', '#052962');
-  };
-  apply(document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light', false);
-  btn.addEventListener('click', () => {
-    apply(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark', true);
-  });
-}
-
 /* ------------------------------------------------------------
  * 13. 运行流程
  * ------------------------------------------------------------ */
@@ -1908,7 +1884,6 @@ async function runAll() {
 }
 
 function init() {
-  initTheme();
   const dateEl = $('#today-date');
   if (dateEl) {
     try {
