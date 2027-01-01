@@ -193,7 +193,9 @@ python -m http.server 8080
 | 移动端 | 375 × 812 下 `document.documentElement.scrollWidth === innerWidth === 375`，无横向溢出；导航折叠、统计 2×2、数据源表格转为卡片、候选表隐藏端口 / 协议列 |
 | 控制台 | 无 JavaScript 异常；仅出现上述两条预期内的资源加载失败（`ipapi.is`、`ipv6.icanhazip.com`） |
 
-截图文件：`screenshots/desktop-light.jpg`、`desktop-sources.jpg`、`desktop-dns.jpg`、`desktop-webrtc.jpg`、`desktop-fingerprint.jpg`、`desktop-dark.jpg`、`mobile-light.jpg`、`mobile-sources.jpg`、`mobile-dns.jpg`、`mobile-webrtc.jpg`。
+截图文件：`screenshots/desktop-light.jpg`、`desktop-sources.jpg`、`desktop-dns.jpg`、`desktop-webrtc.jpg`、`desktop-fingerprint.jpg`、`desktop-dark.jpg`、`mobile-light.jpg`、`mobile-sources.jpg`、`mobile-dns.jpg`、`mobile-webrtc.jpg`、`mobile-fingerprint.jpg`。
+
+交互验证：点击「重新检测」后状态回到加载中并重新完成一轮检测（更新于时间变化）；真实点击「复制」按钮成功写入系统剪贴板（按钮短暂显示「已复制」）；切换深色主题后刷新页面仍保持深色（`localStorage["ipscope-theme"] = "dark"`），再切回浅色正常。
 
 ## 项目结构
 
