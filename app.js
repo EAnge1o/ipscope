@@ -460,7 +460,7 @@ function normalizeIpOnly(ip, extra = {}) {
 
 const SOURCE_DEFS = [
   {
-    id: 'ipwho', name: 'ipwho.is', host: 'ipwho.is', badge: 'W', color: '#0f766e', ink: '#ffffff',
+    id: 'ipwho', name: 'ipwho.is', host: 'ipwho.is · 综合归属', badge: 'W', color: '#0f766e', ink: '#ffffff',
     run: async () => {
       const { data: d, latency } = await fetchWithTimeout('https://ipwho.is/', { timeout: SOURCE_TIMEOUT });
       if (!d || d.success === false || !d.ip) throw parseError((d && d.message) || '未返回 IP');
@@ -468,7 +468,7 @@ const SOURCE_DEFS = [
     },
   },
   {
-    id: 'ipapi-is', name: 'ipapi.is', host: 'api.ipapi.is', badge: 'is', color: '#1d4ed8', ink: '#ffffff',
+    id: 'ipapi-is', name: 'ipapi.is', host: 'api.ipapi.is · 综合归属', badge: 'is', color: '#1d4ed8', ink: '#ffffff',
     run: async () => {
       const { data: d, latency } = await fetchWithTimeout('https://api.ipapi.is/', { timeout: SOURCE_TIMEOUT });
       if (!d || !d.ip) throw parseError('未返回 IP');
@@ -485,7 +485,7 @@ const SOURCE_DEFS = [
     },
   },
   {
-    id: 'country-is', name: 'country.is', host: 'api.country.is', badge: 'C', color: '#7c3aed', ink: '#ffffff',
+    id: 'country-is', name: 'country.is', host: 'api.country.is · 国家', badge: 'C', color: '#7c3aed', ink: '#ffffff',
     run: async () => {
       const { data: d, latency } = await fetchWithTimeout('https://api.country.is/', { timeout: SOURCE_TIMEOUT });
       if (!d || !d.ip) throw parseError('未返回 IP');
@@ -495,7 +495,7 @@ const SOURCE_DEFS = [
     },
   },
   {
-    id: 'ipify', name: 'ipify', host: 'api64.ipify.org', badge: 'ip', color: '#0e7490', ink: '#ffffff',
+    id: 'ipify', name: 'ipify', host: 'api64.ipify.org · 出口 IP', badge: 'ip', color: '#0e7490', ink: '#ffffff',
     run: async () => {
       const { data: d, latency } = await fetchWithTimeout('https://api64.ipify.org?format=json', { timeout: SOURCE_TIMEOUT });
       if (!d || !d.ip) throw parseError('未返回 IP');
@@ -716,7 +716,7 @@ function appendCrossChecks(myRun) {
       id: `iplocation-${fam}`,
       name: 'iplocation.net',
       variant: fam === 'v4' ? 'IPv4 校验' : 'IPv6 校验',
-      host: 'api.iplocation.net',
+      host: 'api.iplocation.net · 校验',
       badge: 'IL',
       color: '#be185d',
       ink: '#ffffff',
@@ -1496,7 +1496,7 @@ function sourceRowHtml(src) {
   let statusCell = '<span class="status status-pending"><span class="spinner"></span>检测中</span>';
 
   if (ok) {
-    ipCell = `<span class="ip-cell">${escapeHtml(d.ip)}</span><span class="fam-dot fam-${fam}">${fam}</span>`;
+    ipCell = `<span class="ip-cell ${fam === 'v6' ? 'is-v6' : ''}">${escapeHtml(d.ip)}</span><span class="fam-dot fam-${fam}">${fam}</span>`;
     const place = formatPlace(d);
     geoCell = place !== '—' ? `<span class="geo-cell">${escapeHtml(place)}</span>` : '<span class="muted">—</span>';
     const ispParts = [];
@@ -1618,9 +1618,10 @@ function renderWebRtc() {
       else if (c.isPublic && c.type === 'host') { note = '公网主机地址'; noteCls = 'warn'; }
       else if (c.isPublic) { note = mismatch ? '与出口不一致' : '与出口一致'; noteCls = mismatch ? 'high' : ''; }
       else if (c.isIp) note = '私有 / 本地地址';
+      const addrText = c.isMdns ? `${c.address.slice(0, 8)}…${c.address.slice(-11)}` : c.address;
       return `<tr>
         <td><span class="type-badge ${escapeHtml(c.type)}">${escapeHtml(c.type)}</span></td>
-        <td class="cand-addr">${escapeHtml(c.address)}${c.isMdns ? ' <span class="tag-mini">mDNS</span>' : ''}</td>
+        <td class="cand-addr"><span title="${escapeHtml(c.address)}">${escapeHtml(addrText)}</span>${c.isMdns ? ' <span class="tag-mini">mDNS</span>' : ''}</td>
         <td class="mono">${escapeHtml(c.port)}</td>
         <td class="mono">${escapeHtml(String(c.protocol || '').toUpperCase())}</td>
         <td class="cand-note ${noteCls}">${escapeHtml(note)}</td>

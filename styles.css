@@ -868,6 +868,10 @@ main {
 .src-table tbody tr { transition: background .12s; }
 .src-table tbody tr:hover { background: var(--surface-2); }
 .src-table tr.is-error td { color: var(--muted); }
+@media (min-width: 821px) {
+  .ip-cell:not(.is-v6) { white-space: nowrap; }
+  .geo-cell { white-space: nowrap; }
+}
 
 .src { display: flex; align-items: center; gap: 9px; min-width: 0; }
 .src-badge {
