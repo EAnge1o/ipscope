@@ -869,7 +869,7 @@ main {
 .src-table tbody tr:hover { background: var(--surface-2); }
 .src-table tr.is-error td { color: var(--muted); }
 @media (min-width: 821px) {
-  .ip-cell:not(.is-v6) { white-space: nowrap; }
+  .ip-group:not(.is-v6) { white-space: nowrap; }
   .geo-cell { white-space: nowrap; }
 }
 
@@ -1369,7 +1369,9 @@ main {
   .consensus { padding: 12px 13px; gap: 10px; }
   .stat-value { font-size: 18px; }
   .stat-value.is-text { font-size: 15.5px; }
-  .cand-table { min-width: 480px; }
+  .cand-table { min-width: 0; }
+  .cand-table th:nth-child(3), .cand-table td:nth-child(3),
+  .cand-table th:nth-child(4), .cand-table td:nth-child(4) { display: none; }
 }
 
 @media (max-width: 420px) {

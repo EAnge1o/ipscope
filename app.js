@@ -1496,7 +1496,7 @@ function sourceRowHtml(src) {
   let statusCell = '<span class="status status-pending"><span class="spinner"></span>检测中</span>';
 
   if (ok) {
-    ipCell = `<span class="ip-cell ${fam === 'v6' ? 'is-v6' : ''}">${escapeHtml(d.ip)}</span><span class="fam-dot fam-${fam}">${fam}</span>`;
+    ipCell = `<span class="ip-group ${fam === 'v6' ? 'is-v6' : ''}"><span class="ip-cell">${escapeHtml(d.ip)}</span><span class="fam-dot fam-${fam}">${fam}</span></span>`;
     const place = formatPlace(d);
     geoCell = place !== '—' ? `<span class="geo-cell">${escapeHtml(place)}</span>` : '<span class="muted">—</span>';
     const ispParts = [];
