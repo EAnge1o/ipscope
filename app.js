@@ -219,6 +219,7 @@ const PLACE_ZH = {
   guizhou: '贵州', guangxi: '广西', hainan: '海南', gansu: '甘肃', qinghai: '青海', ningxia: '宁夏',
   xinjiang: '新疆', tibet: '西藏', xizang: '西藏', 'inner mongolia': '内蒙古', 'nei mongol': '内蒙古',
   'hong kong': '香港', macau: '澳门', macao: '澳门', taiwan: '台湾', huamu: '花木', pudong: '浦东',
+  'central singapore': '中区', 'north west': '西北区', 'south east': '东南区', 'south west': '西南区',
   chaoyang: '朝阳', haidian: '海淀', shenzhen: '深圳', guangzhou: '广州', hangzhou: '杭州',
   nanjing: '南京', suzhou: '苏州', chengdu: '成都', wuhan: '武汉', "xi'an": '西安', xian: '西安',
   tokyo: '东京', osaka: '大阪', seoul: '首尔', singapore: '新加坡', london: '伦敦', paris: '巴黎',
@@ -241,7 +242,7 @@ function formatPlace(d) {
   const city = d.city ? placeZh(d.city) : '';
   const parts = [];
   for (const p of [country, region, city]) {
-    if (p && p !== '—' && parts[parts.length - 1] !== p) parts.push(p);
+    if (p && p !== '—' && !parts.includes(p)) parts.push(p);
   }
   return parts.length ? parts.join(' · ') : '—';
 }
@@ -297,12 +298,13 @@ function tzOffsetLabel(tz) {
   return `UTC${sign}${String(Math.floor(abs / 60)).padStart(2, '0')}:${String(abs % 60).padStart(2, '0')}`;
 }
 
-function sameTimeZone(a, b) {
-  if (!a || !b) return null;
-  if (a === b) return true;
-  const oa = tzOffsetMinutes(a);
-  const ob = tzOffsetMinutes(b);
-  return oa != null && ob != null ? oa === ob : false;
+function tzRelation(ipTz, sysTz) {
+  if (!ipTz || !sysTz) return null;
+  if (ipTz === sysTz) return 'same';
+  const a = tzOffsetMinutes(ipTz);
+  const b = tzOffsetMinutes(sysTz);
+  if (a != null && b != null && a === b) return 'offset';
+  return 'diff';
 }
 
 /* ------------------------------------------------------------
@@ -576,8 +578,14 @@ async function runSource(src, myRun) {
     src.error = null;
   } catch (err) {
     if (state.runId !== myRun) return;
+    const kind = (err && err.kind) || 'network';
+    let label = errorLabel(err);
+    if (kind === 'network' || kind === 'timeout') {
+      if (src.id === 'icanhazip-v6') label = '无 IPv6 出口';
+      else if (src.id === 'icanhazip-v4') label = '无 IPv4 出口';
+    }
     src.status = 'error';
-    src.error = { kind: (err && err.kind) || 'network', label: errorLabel(err), message: (err && err.message) || String(err) };
+    src.error = { kind, label, message: (err && err.message) || String(err) };
     src.latency = err && err.latency != null ? err.latency : null;
   }
   scheduleRender();
@@ -585,6 +593,11 @@ async function runSource(src, myRun) {
 
 function hasGeoData(d) {
   return !!(d && (d.country || d.countryCode || d.region || d.city || d.isp || d.asn || d.timezone));
+}
+
+/* “综合源”指除国家/地区外还能提供至少一项归属字段（省市区 / ISP / ASN / 时区）的数据源 */
+function hasRichGeo(d) {
+  return !!(d && (d.region || d.city || d.isp || d.asn || d.timezone));
 }
 
 const FULL_PRIORITY = ['ipwho', 'ipapi-is', 'iplocation'];
@@ -595,11 +608,12 @@ function rankSource(s) {
 }
 
 function computeAgreement(c, matching) {
-  const geo = matching.filter((s) => hasGeoData(s.data));
-  const codes = unique(geo.map((s) => s.data.countryCode).filter(Boolean));
-  const asns = unique(geo.map((s) => asnNumber(s.data.asn)).filter(Boolean));
-  const tzs = unique(geo.map((s) => s.data.timezone).filter(Boolean));
-  const regions = unique(geo.map((s) => String(s.data.region || s.data.city || '').trim().toLowerCase()).filter(Boolean));
+  const geoAll = matching.filter((s) => hasGeoData(s.data));
+  const rich = matching.filter((s) => hasRichGeo(s.data));
+  const codes = unique(geoAll.map((s) => s.data.countryCode).filter(Boolean));
+  const asns = unique(rich.map((s) => asnNumber(s.data.asn)).filter(Boolean));
+  const tzs = unique(rich.map((s) => s.data.timezone).filter(Boolean));
+  const regions = unique(rich.map((s) => String(s.data.region || s.data.city || '').trim().toLowerCase()).filter(Boolean));
   const okOr = (values) => (values.length <= 1
     ? { ok: true, known: values.length === 1, values }
     : { ok: false, known: true, values });
@@ -609,17 +623,22 @@ function computeAgreement(c, matching) {
     asn: okOr(asns),
     timezone: okOr(tzs),
     region: okOr(regions),
-    geoCount: geo.length,
+    geoCount: rich.length,
+    countryCount: geoAll.filter((s) => s.data.countryCode || s.data.country).length,
   };
 }
 
 function buildProfile(fam, c, all) {
   const target = normIp(c.ip);
   const matching = all.filter((s) => s.data && s.data.ip && normIp(s.data.ip) === target);
-  const fulls = matching.filter((s) => hasGeoData(s.data)).sort((a, b) => rankSource(a) - rankSource(b));
+  const fulls = matching.filter((s) => hasRichGeo(s.data)).sort((a, b) => rankSource(a) - rankSource(b));
+  const countryOnly = matching
+    .filter((s) => hasGeoData(s.data) && !hasRichGeo(s.data))
+    .sort((a, b) => rankSource(a) - rankSource(b));
   const extra = state.enrich[fam];
   const ordered = [...fulls];
   if (extra) ordered.push({ id: 'enrich', name: extra.sourceName, data: extra.data, status: 'ok', isEnrich: true });
+  ordered.push(...countryOnly);
 
   const merged = { ip: c.ip };
   const keys = ['country', 'countryCode', 'region', 'city', 'lat', 'lon', 'timezone', 'timezoneAbbr', 'isp', 'org', 'asn', 'asnName', 'connectionType'];
@@ -633,7 +652,6 @@ function buildProfile(fam, c, all) {
   if (merged.countryCode) merged.countryCode = String(merged.countryCode).toUpperCase();
   if (!merged.country && merged.countryCode) merged.country = countryNameZh(merged.countryCode);
 
-  const geoSources = ordered.filter((s) => hasGeoData(s.data));
   return {
     family: fam,
     ip: c.ip,
@@ -641,9 +659,10 @@ function buildProfile(fam, c, all) {
     data: merged,
     sources: matching,
     fullSources: fulls,
+    extraSources: countryOnly,
     enrichUsed: extra || null,
     agreement: computeAgreement(c, matching),
-    hasGeo: geoSources.length > 0,
+    hasGeo: ordered.length > 0,
   };
 }
 
@@ -1015,8 +1034,8 @@ function collectFingerprint() {
     language: languages[0] || nav.language || null,
     timezone: { id: tzId, offsetLabel: tzOffsetLabel(tzId), offsetMinutes: tzOffsetMinutes(tzId) },
     screen: {
-      w: window.screen ? window.screen.width : null,
-      h: window.screen ? window.screen.height : null,
+      w: window.screen && window.screen.width ? window.screen.width : null,
+      h: window.screen && window.screen.height ? window.screen.height : null,
       dpr: window.devicePixelRatio || 1,
       colorDepth: window.screen ? window.screen.colorDepth : null,
     },
@@ -1106,9 +1125,10 @@ function computeRisk() {
   const sysTz = fp && fp.timezone ? fp.timezone.id : null;
   const ipTz = d.timezone || null;
   if (sysTz && ipTz) {
-    const same = sameTimeZone(sysTz, ipTz);
-    if (same === true) add('tz', 'ok', '时区一致', `系统时区 ${sysTz} 与 IP 归属地时区 ${ipTz} 一致。`);
-    else add('tz', 'warn', '时区不一致', `系统时区为 ${sysTz}，IP 归属地时区为 ${ipTz}。可能是代理 / VPN、跨境出行或系统时区设置不同。`);
+    const rel = tzRelation(ipTz, sysTz);
+    if (rel === 'same') add('tz', 'ok', '时区一致', `系统时区 ${sysTz} 与 IP 归属地时区 ${ipTz} 完全一致。`);
+    else if (rel === 'offset') add('tz', 'ok', '时区偏移一致（名称不同）', `系统时区 ${sysTz} 与 IP 时区 ${ipTz} 名称不同，但当前 UTC 偏移相同（${tzOffsetLabel(sysTz)}）。同偏移地区很常见；若你并未在两地之间，也可留意是否为代理节点。`);
+    else add('tz', 'warn', '时区不一致', `系统时区为 ${sysTz}（${tzOffsetLabel(sysTz)}），IP 归属地时区为 ${ipTz}（${tzOffsetLabel(ipTz)}）。可能是代理 / VPN、跨境出行或系统时区设置不同。`);
   } else {
     add('tz', 'unknown', '时区无法比较', '缺少系统时区或 IP 时区字段。');
   }
@@ -1187,7 +1207,7 @@ function computeRisk() {
     if (!ag.asn.ok) conflicts.push(`ASN：${ag.asn.values.map((v) => `AS${v}`).join(' / ')}`);
     if (!ag.timezone.ok) conflicts.push(`时区：${ag.timezone.values.join(' / ')}`);
     if (conflicts.length) add('geo-conflict', 'warn', '数据源归属判断不一致', `不同数据源对同一出口 IP 的归属存在分歧——${conflicts.join('；')}。`);
-    else if (ag.geoCount >= 2) add('geo-consensus', 'ok', '多源归属交叉验证通过', `${ag.geoCount} 个综合数据源对出口 IP 的国家 / 地区、ASN 与时区判断一致。`);
+    else if (ag.geoCount >= 2) add('geo-consensus', 'ok', '多源归属交叉验证通过', `${ag.geoCount} 个综合数据源对出口 IP 的国家 / 地区、ASN 与时区判断一致${ag.countryCount > ag.geoCount ? `，另有 ${ag.countryCount - ag.geoCount} 个数据源独立确认国家 / 地区` : ''}。`);
   }
 
   const high = signals.filter((s) => s.level === 'high').length;
@@ -1195,7 +1215,7 @@ function computeRisk() {
   const score = high * 2 + warn;
   let level = 'low';
   if (score >= 5) level = 'high';
-  else if (score >= 3 || high >= 1) level = 'medium';
+  else if (score >= 2) level = 'medium';
   else if (score >= 1) level = 'guarded';
 
   const meta = {
@@ -1267,7 +1287,10 @@ function renderHero(risk) {
     const secs = state.startedAt && state.finishedAt ? ((state.finishedAt - state.startedAt) / 1000).toFixed(1) : null;
     updatedEl.textContent = `更新于 ${fmtTime(state.finishedAt || new Date())}${secs ? ` · 本轮用时 ${secs} s` : ''} · 所有检测均在本地完成`;
   } else {
-    updatedEl.textContent = `已返回 ${ok.length}/${total} 个数据源 · 正在检测${state.dns.status === 'done' ? '' : ' DNS'}${state.webrtc.status === 'done' ? '' : ' / WebRTC'}…`;
+    const pendingParts = [];
+    if (state.dns.status !== 'done') pendingParts.push('DNS');
+    if (state.webrtc.status !== 'done') pendingParts.push('WebRTC');
+    updatedEl.textContent = `已返回 ${ok.length}/${total} 个数据源${pendingParts.length ? ` · 正在检测 ${pendingParts.join(' / ')}…` : ' · 正在等待其余数据源…'}`;
   }
 }
 
@@ -1298,13 +1321,16 @@ function renderIpCard() {
   const loc = formatPlace(d);
   const sourceNames = p.fullSources.map((s) => s.name);
   if (p.enrichUsed) sourceNames.push(`${p.enrichUsed.sourceName}（补充）`);
+  if (p.extraSources && p.extraSources.length) sourceNames.push(...p.extraSources.map((s) => s.name));
   const tz = d.timezone || null;
   const sysTz = state.fingerprint && state.fingerprint.timezone ? state.fingerprint.timezone.id : null;
-  const tzCmp = tz && sysTz ? sameTimeZone(tz, sysTz) : null;
+  const tzRel = tzRelation(tz, sysTz);
   const tzSub = [
     d.timezoneAbbr || (tz ? tzOffsetLabel(tz) : ''),
-    tzCmp === true ? '与系统时区一致' : tzCmp === false ? '与系统时区不同' : '',
+    tzRel === 'same' ? '与系统时区一致' : tzRel === 'offset' ? '与系统时区偏移相同' : tzRel === 'diff' ? '与系统时区不同' : '',
   ].filter(Boolean).join(' · ');
+  const ispName = d.isp || d.org || null;
+  const ispSub = [d.org, d.asnName].find((v) => v && v !== ispName) || '';
   const secondary = state.profiles.secondary;
   const dualHint = secondary ? `另有 ${secondary.family === 'v6' ? 'IPv6' : 'IPv4'} 出口` : '';
   const conflictHtml = c.conflict
@@ -1334,7 +1360,7 @@ function renderIpCard() {
     </div>
     ${conflictHtml}
     <div class="ip-details">
-      <div class="detail"><span class="detail-label">运营商</span><span class="detail-value">${escapeHtml(d.isp || d.org || '—')}</span><span class="detail-sub">${escapeHtml(d.asnName || '—')}</span></div>
+      <div class="detail"><span class="detail-label">运营商</span><span class="detail-value">${escapeHtml(ispName || '—')}</span>${ispSub ? `<span class="detail-sub">${escapeHtml(ispSub)}</span>` : ''}</div>
       <div class="detail"><span class="detail-label">ASN</span><span class="detail-value mono">${escapeHtml(d.asn || '—')}</span><span class="detail-sub">${escapeHtml(d.asn ? networkTypeLabel(d.connectionType) : '—')}</span></div>
       <div class="detail"><span class="detail-label">时区</span><span class="detail-value mono">${escapeHtml(tz || '—')}</span><span class="detail-sub">${escapeHtml(tzSub || '—')}</span></div>
       <div class="detail"><span class="detail-label">经纬度</span><span class="detail-value mono">${escapeHtml(fmtCoord(d.lat, d.lon))}</span><span class="detail-sub">${escapeHtml(coordSub)}</span></div>
@@ -1415,7 +1441,7 @@ function sourceAgreementHtml() {
     if (!cc) continue;
     chips.push(`<span class="chip ${cc.conflict ? 'warn' : 'ok'}">${fam === 'v4' ? 'IPv4' : 'IPv6'} ${escapeHtml(cc.ip)} · ${cc.count}/${cc.total} 源${cc.conflict ? '不一致' : '一致'}</span>`);
   }
-  if (ag.country.known) chips.push(`<span class="chip ${ag.country.ok ? 'ok' : 'warn'}">国家 / 地区 ${ag.country.ok ? '一致' : '冲突'} · ${escapeHtml(ag.country.values.map((v) => countryNameZh(v)).join(' / '))}</span>`);
+  if (ag.country.known) chips.push(`<span class="chip ${ag.country.ok ? 'ok' : 'warn'}">国家 / 地区 ${ag.country.ok ? '一致' : '冲突'} · ${escapeHtml(ag.country.values.map((v) => countryNameZh(v)).join(' / '))}（${ag.countryCount} 源）</span>`);
   else chips.push('<span class="chip neutral">国家 / 地区 未验证</span>');
   if (ag.asn.known) chips.push(`<span class="chip ${ag.asn.ok ? 'ok' : 'warn'}">ASN ${ag.asn.ok ? '一致' : '冲突'} · ${escapeHtml(ag.asn.values.map((v) => `AS${v}`).join(' / '))}</span>`);
   else chips.push('<span class="chip neutral">ASN 未验证</span>');
@@ -1439,7 +1465,8 @@ function sourceAgreementHtml() {
   } else if (ag.geoCount >= 2) {
     cls = ''; ico = 'check';
     title = '多源结果一致';
-    sub = `${cons.count}/${cons.total} 个数据源返回同一个 ${famLabel} 地址（${escapeHtml(cons.ip)}）；${ag.geoCount} 个综合数据源对国家 / 地区、ASN 与时区的判断一致。`;
+    const extraCountry = ag.countryCount > ag.geoCount ? `，另有 ${ag.countryCount - ag.geoCount} 个数据源独立确认国家 / 地区` : '';
+    sub = `${cons.count}/${cons.total} 个数据源返回同一个 ${famLabel} 地址（${escapeHtml(cons.ip)}）；${ag.geoCount} 个综合数据源的归属字段相互印证${extraCountry}。`;
   } else if (ag.geoCount === 1) {
     cls = ''; ico = 'check';
     title = '出口 IP 一致，归属来自单一综合源';
@@ -1665,11 +1692,17 @@ function renderFingerprint() {
     return;
   }
   const ipTz = state.profiles && state.profiles.primary ? state.profiles.primary.data.timezone : null;
-  const tzMatch = ipTz ? sameTimeZone(fp.timezone.id, ipTz) : null;
-  const tzTag = ipTz
-    ? (tzMatch ? '<span class="tag-mini ok">与 IP 时区一致</span>' : '<span class="tag-mini warn">与 IP 时区不同</span>')
-    : '';
-  const screenStr = `${fp.screen.w ?? '—'} × ${fp.screen.h ?? '—'} · DPR ${fp.screen.dpr} · ${fp.screen.colorDepth ?? '—'} bit`;
+  const tzRel = ipTz ? tzRelation(ipTz, fp.timezone.id) : null;
+  const tzTag = tzRel === 'same'
+    ? '<span class="tag-mini ok">与 IP 时区一致</span>'
+    : tzRel === 'offset'
+      ? '<span class="tag-mini info">与 IP 时区偏移相同</span>'
+      : tzRel === 'diff'
+        ? '<span class="tag-mini warn">与 IP 时区不同</span>'
+        : '';
+  const screenStr = fp.screen.w && fp.screen.h
+    ? `${fp.screen.w} × ${fp.screen.h} · DPR ${fp.screen.dpr} · ${fp.screen.colorDepth ?? '—'} bit`
+    : `未提供（DPR ${fp.screen.dpr} · ${fp.screen.colorDepth ?? '—'} bit）`;
   const touchStr = `${fp.maxTouchPoints} 点 · ${fp.coarsePointer ? '粗指针（触屏）' : '细指针（鼠标）'}`;
   const uaDataStr = fp.uaData
     ? `<span class="mono">${escapeHtml(fp.uaData.brands || '—')}</span><span class="kv-tags"><span class="tag-mini">${fp.uaData.mobile ? '移动设备' : '非移动设备'}</span></span>`
